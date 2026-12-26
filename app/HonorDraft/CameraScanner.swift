@@ -1,4 +1,6 @@
 import AVFoundation
+import CoreImage
+import CoreMedia
 import UIKit
 
 /// 摄像头自动取帧 + Vision 识别调度 + 连续帧去抖
