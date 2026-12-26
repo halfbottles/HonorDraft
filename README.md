@@ -7,7 +7,7 @@
 | 允许 | 禁止 |
 |---|---|
 | 摄像头/相册采集**另一台设备**的画面 | 读取游戏进程内存、注入 Hook、抓包改协议 |
-| 本机 Vision OCR 识别英雄名 | 模拟点击、自动选人、代操作游戏 |
+| 本机摄像头/相册 + 头像图像识别 | 模拟点击、自动选人、代操作游戏 |
 | 输出推荐理由，由玩家本人点选 | 透视、技能 CD、野怪刷新等非公开信息 |
 | 个人自用、离线运行 | 对外发布、售卖、以「外挂/脚本」名义传播 |
 
@@ -15,12 +15,16 @@
 
 ## 识别链路
 
-1. `CameraScanner` 每 1.6 秒取一帧（AVFoundation，`.medium` 预设，CPU 推理）。
-2. `VisionRecognizer` 用 `VNRecognizeTextRequest`（`zh-Hans`、`.fast`、`customWords` = 全部英雄名）做整帧 OCR。
-3. 按 Vision 归一化坐标（`y` 翻转到左上原点）把识别文本划入「禁用 / 己方 / 敌方」三个可校准区域。
-4. 清洗噪声词 → 精确匹配 → 包含匹配 → 编辑距离 ≤ 1 容错 → 区域内去重并按 x 排序。
-5. 连续两帧结果一致才提交，自动写入 `DraftState` 并刷新 Top 8 推荐。
-6. 手动录入与相册单帧识别保留为兜底入口。
+真实 BP 界面里的英雄只以圆形头像呈现、没有英雄名字，因此文字 OCR 不构成有效识别；v0.1.5 起改为**本机头像模板匹配**。
+
+1. `CameraScanner` 每 1.6 秒取一帧（AVFoundation，`.medium` 预设）。
+2. `HeroAvatarMatcher` 将帧缩放到宽 ≤640，做 Canny 边缘检测 + 霍夫圆累加器（半径 9–22，投票阈值 7）找出圆形头像候选。
+3. 对每个候选做中心/半径自适应精修（±3px / ±2px，仅在首轮得分 <0.75 时触发），取圆内 0.88R 区域缩放到 64×64 圆形掩码。
+4. 与 `Resources/avatars/` 中 134 位英雄官方头像的特征比对：HSV 24×16 直方图相关性 0.45 + 4×4 空间 Lab 网格 0.35 + 32×32 低频 Lab 像素相关性 0.20；通过亮度标准差 ≥30、总分 ≥0.55、Top1−Top2 间隔 ≥0.08 三重过滤。
+5. 按归一化坐标划入「中央禁用 / 左侧己方 / 右侧敌方」可校准区域，去重排序后连续两帧一致才提交，写入 `DraftState` 并刷新推荐。
+6. 文字 OCR 与手动点选保留为兜底入口。
+
+PC 侧原型见 `tools/avatar_match.py` 与 `tools/eval_bp.py`：在 4 张真实 BP 截图（3 张禁用阶段共 25 个圆头像）上达到 **检测召回 100%、精确率 100%、Top1 准确率 100%**，并在 JPEG 压缩、模糊、亮度变化、缩放扰动下保持 96–100%。
 
 ## 推荐模型（满分 100）
 
@@ -48,16 +52,23 @@ HonorDraft/
 │       ├── Models.swift                  # 数据模型 + 归一化区域
 │       ├── HeroCatalog.swift             # 从 App bundle 加载 heroes.json
 │       ├── Recommender.swift             # 加权评分引擎
-│       ├── VisionRecognizer.swift        # Vision OCR + 容错匹配 + 区域归类
+│       ├── HeroAvatarMatcher.swift       # Canny+霍夫圆 + 134 英雄头像特征匹配
+│       ├── VisionRecognizer.swift        # 识别调度（头像优先，OCR 兜底）
 │       ├── CameraScanner.swift           # 自动取帧 + 连续帧去抖
 │       ├── ScanView.swift                # 取景预览 / 区域校准 / 相册识别
 │       ├── ContentView.swift             # iPad 双栏主界面
 │       ├── Resources/heroes.json         # 随 IPA 打包的数据副本（CI 自动同步）
+│       ├── Resources/avatars/            # 134 位英雄官方头像模板（646 KB）
 │       ├── Info.plist                    # 含相机、相册权限声明
 │       └── HonorDraft.entitlements       # ldid 假签权限
+├── assets/avatars/                       # 头像源图（100–200px，与 avatar_index.json 对应）
 ├── .github/workflows/build.yml           # GitHub Actions 云端编译 + ldid 假签 + IPA 产物
 └── tools/
-    ├── verify_recommender.py             # 推荐引擎参考实现与 3 个 BP 场景测试
+    ├── avatar_match.py                   # PC 侧头像检测与特征匹配原型
+    ├── eval_bp.py                        # 4 张真实 BP 截图识别率评测
+    ├── bp_eval_groundtruth.json          # 截图真值标注
+    ├── bp_eval_circles.json              # 25 个真值圆心与英雄名
+    ├── verify_recommender.py             # 推荐引擎参考实现与 BP 场景测试
     └── verify_ocr_matching.py            # OCR 文本清洗与容错匹配测试
 ```
 
@@ -71,7 +82,7 @@ HonorDraft/
 
 ## 已知限制与后续
 
-- **真机校准必需**：当前仓库没有真实 BP 截图，`ScanRegions` 默认值是按常见横屏布局预设的；首次实机需通过校准滑块对齐「禁用 / 己方 / 敌方」三块区域。
-- **A8 性能**：Vision `.fast` + CPU 推理，单帧约 1–3 秒，1.6 秒间隔取帧；若掉帧可增大 `CameraScanner(interval:)`。
-- **识别率增强**：目前以中文英雄名 OCR 为主；若实际游戏字号过小，可在 `app/HonorDraft/Resources/avatars/` 加入英雄头像模板并扩展 `VNFeaturePrintObservation` 做二次校验。
+- **适用界面**：当前识别针对「禁用阶段」中央上下两排圆形头像（真实 BP 截图验证 25/25）；英雄池网格用的是皮肤海报，非头像图标，不作为识别输入。顶部两队小圆为玩家资料头像，不参与识别。
+- **真机校准**：`ScanRegions` 默认值已按真实禁用界面布局预设，若分辨率或比例不同可通过校准滑块微调红/蓝/橙三框。
+- **A8 性能**：霍夫检测在宽 ≤640 的灰度图上进行，特征匹配 134 模板，纯 CPU；若掉帧可增大 `CameraScanner(interval:)`。
 - **数据维护**：版本更新后只需改 `data/heroes.json`，CI 会自动同步进 IPA，无需改 Swift 代码。
