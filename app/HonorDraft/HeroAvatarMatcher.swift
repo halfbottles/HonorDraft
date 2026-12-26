@@ -418,9 +418,9 @@ enum HeroAvatarMatcher {
     }
 
     /// 双尺度（原图 / 3x3 模糊）霍夫候选合并：兼顾不同截图分辨率与边缘对比度。
-    private static func detectCandidates(in img: RGBAImage) -> [(x: Double, y: Double, r: Double)] {
-        let raw = detectCandidatesOnce(in: img, applyBlur: false)
-        let blurred = detectCandidatesOnce(in: img, applyBlur: true)
+    private static func detectCandidates(in img: RGBAImage, regions: ScanRegions) -> [(x: Double, y: Double, r: Double)] {
+        let raw = detectCandidatesOnce(in: img, applyBlur: false, regions: regions)
+        let blurred = detectCandidatesOnce(in: img, applyBlur: true, regions: regions)
         var out = [(x: Double, y: Double, r: Double)]()
         for c in raw + blurred {
             let lim = max(10.0, 0.9 * c.r)
@@ -432,7 +432,7 @@ enum HeroAvatarMatcher {
         return out
     }
 
-    private static func detectCandidatesOnce(in img: RGBAImage, applyBlur: Bool)
+    private static func detectCandidatesOnce(in img: RGBAImage, applyBlur: Bool, regions: ScanRegions)
         -> [(x: Double, y: Double, r: Double)] {
         let w = img.width, h = img.height
         let gray = grayAndBlur(img, applyBlur: applyBlur)
@@ -479,15 +479,19 @@ enum HeroAvatarMatcher {
         }
         peaks.sort { $0.votes > $1.votes }
         var out = [(x: Double, y: Double, r: Double)]()
+        let dw = Double(w), dh = Double(h)
         for p in peaks {
             let ox = p.x, oy = p.y
-            guard ox >= Double(w) * 0.22 && ox <= Double(w) * 0.78,
-                  oy >= Double(h) * 0.10 && oy <= Double(h) * 0.90 else { continue }
+            // 候选必须落在三个可校准区域之一：禁用区（中央）+ 己方列（左）+ 敌方列（右）。
+            // 选人阶段双方已选头像会出现在左右两列，必须把这两列也纳入候选范围。
+            let nx = ox / dw, ny = oy / dh
+            guard regions.banned.contains(nx, ny) || regions.ally.contains(nx, ny) || regions.enemy.contains(nx, ny) else { continue }
             let lim = max(10.0, 0.9 * p.r)
             if out.contains(where: { (ox - $0.x) * (ox - $0.x) + (oy - $0.y) * (oy - $0.y) < lim * lim }) {
                 continue
             }
             out.append((ox, oy, p.r))
+            if out.count >= 18 { break }  // 限制候选数，控制 A8 上特征匹配耗时
         }
         return out
     }
@@ -508,7 +512,7 @@ enum HeroAvatarMatcher {
                 completion(ScanResult())
                 return
             }
-            let candidates = detectCandidates(in: img)
+            let candidates = detectCandidates(in: img, regions: regions)
             struct Loc { var x: Double; var y: Double; var best: Match }
             var locs: [Loc] = []
 

@@ -15,16 +15,46 @@
 
 ## 识别链路
 
-真实 BP 界面里的英雄只以圆形头像呈现、没有英雄名字，因此文字 OCR 不构成有效识别；v0.1.5 起改为**本机头像模板匹配**。
+真实 BP 界面里的英雄只以圆形头像呈现、没有英雄名字，因此文字 OCR 不构成有效识别；v0.1.5 起改为**本机头像模板匹配**，v0.1.6 修正了 Swift 端与 PC 原型的量纲/半径差异，v0.1.8 增加**连续视频增强判断**。
 
-1. `CameraScanner` 每 1.6 秒取一帧（AVFoundation，`.medium` 预设）。
-2. `HeroAvatarMatcher` 将帧缩放到宽 ≤640，做 Canny 边缘检测 + 霍夫圆累加器（半径 9–22，投票阈值 7）找出圆形头像候选。
+1. `CameraScanner` 每 1.2 秒取一帧（AVFoundation，`.medium` 预设）；上一帧尚在识别时直接跳帧，不排队堆积。
+2. `HeroAvatarMatcher` 将帧缩放到宽 ≤640，在原图与 3×3 模糊两个尺度上分别做 Canny 边缘检测 + 霍夫圆累加器，半径按图像短边自适应（0.045–0.105，投票阈值 5），再合并去重找出圆形头像候选（候选必须落在禁用 / 己方 / 敌方三个可校准区域内，最多 18 个）。
 3. 对每个候选做中心/半径自适应精修（±3px / ±2px，仅在首轮得分 <0.75 时触发），取圆内 0.88R 区域缩放到 64×64 圆形掩码。
-4. 与 `Resources/avatars/` 中 134 位英雄官方头像的特征比对：HSV 24×16 直方图相关性 0.45 + 4×4 空间 Lab 网格 0.35 + 32×32 低频 Lab 像素相关性 0.20；通过亮度标准差 ≥30、总分 ≥0.55、Top1−Top2 间隔 ≥0.08 三重过滤。
-5. 按归一化坐标划入「中央禁用 / 左侧己方 / 右侧敌方」可校准区域，去重排序后连续两帧一致才提交，写入 `DraftState` 并刷新推荐。
-6. 文字 OCR 与手动点选保留为兜底入口。
+4. 与 `Resources/avatars/` 中 134 位英雄官方头像的特征比对：HSV 24×16 直方图相关性 0.45 + 4×4 空间 Lab 网格 0.35 + 32×32 低频 Lab 像素相关性 0.20；Swift 端 Lab L 为 0–100 量纲，采用亮度标准差 ≥11.8、总分 ≥0.55、Top1−Top2 间隔 ≥0.02 三重过滤（PC 侧 OpenCV Lab L 为 0–255 量纲，对应 ≥30 / ≥0.08）。
+5. 按归一化坐标划入「中央禁用 / 左侧己方 / 右侧敌方」可校准区域（禁用区 x 0.22–0.80、y 0.25–0.87），得到单帧原始结果。
+6. **连续视频增强（`DraftTracker`）**：单帧结果进入跨帧证据累计，从禁用阶段一直持续到逐个选人：
+   - 每位英雄的投票权重 = clamp((置信度 − 0.50) / 0.25, 0.35, 1.4)，按区域累计证据分；
+   - **确认**：至少跨 2 帧命中、证据分 ≥1.0、平均置信度 ≥0.56（0.75 置信度约 2 帧，0.60 约 3 帧）；单帧误检/偶发误配不会进入结果；
+   - **保持**：已确认项漏检时仅按 0.985/帧慢衰减（约 100 帧才释放），选人阶段个别帧模糊、反光、遮挡不会把已确认的禁用/已选冲掉；
+   - **持续追加**：选人阶段新出现的英雄逐帧累积、逐个确认加入，不提前泄漏尚未出现的英雄；
+   - 容量 禁用 10 / 己方 5 / 敌方 5；同一英雄只保留证据最高的一个区域；
+   - **新开一局**：连续 6 帧出现禁用区画面且与已确认禁用重叠率 <50% 时自动清零重来；也可在界面点「重置累计」手动清空。
+   - 界面实时展示「连续视频增强」状态条：阶段、帧号、单帧原始检出数 → 多帧确认数。
+7. 文字 OCR 与手动点选保留为兜底入口。
 
-PC 侧原型见 `tools/avatar_match.py` 与 `tools/eval_bp.py`：在 4 张真实 BP 截图（3 张禁用阶段共 25 个圆头像）上达到 **检测召回 100%、精确率 100%、Top1 准确率 100%**，并在 JPEG 压缩、模糊、亮度变化、缩放扰动下保持 96–100%。
+PC 侧原型见 `tools/avatar_match.py` 与 `tools/eval_bp.py`：在 4 张真实 BP 截图（3 张禁用阶段共 25 个圆头像）上达到 **检测召回 100%、精确率 100%、Top1 准确率 100%**。Swift 等价仿真见 `tools/sweep_swift_final2.py`，同样达到 25/25 Top1 正确。
+
+### 连续视频增强离线验证
+
+- `tools/draft_tracker.py`：与 Swift `DraftTracker.swift` 逐条对齐的 Python 参考实现。
+- `tools/verify_tracker.py`：5 组定向测试全部通过——禁用逐个出现（10/10 收敛、平均 2 帧确认）、选人逐个追加（20/20 且 0 泄漏、平均 1.6 帧确认）、20 帧画面完全丢失仍保持结果、新开一局自动清零、低置信度需 3 帧才确认且跨区域去重。
+- `tools/eval_temporal.py`：3 张已标注真实截图 × 14 帧模拟摄像头退化（透视/旋转/亮度伽马/运动模糊/噪点/高光/JPEG/降采样），**单帧原始平均召回 0.731 → 连续增强最终召回 0.933、精确率 1.000**。
+
+## 100 条 BP 界面测试用例集
+
+`tools/build_testset.py` 生成 100 条用例（默认输出到工作区 `bp_testset/`，**不随仓库 / App 分发**），`tools/run_testset.py` 做回归评测：
+
+| 分类 | 数量 | 说明 | 检测精确率 | 检测召回率 | Top1 准确率 |
+|---|---|---|---|---|---|
+| real | 9 | 网络检索到的当前版本禁用界面真实截图（去重后，含不同分辨率/裁剪/JPEG） | 1.000 | 1.000 | 0.974 |
+| composite | 41 | 以真实截图为底图擦除圆头像后，按真实布局（红/蓝环、居中排布、1–10 个禁用进度、945×434 与 1280×588）用 134 位官方头像素材重新合成 | 0.953 | 1.000 | 1.000 |
+| derived | 50 | 对以上 50 个基座各施加一次相机退化（透视/旋转/亮度/模糊/噪点/高光/JPEG，其中 10 条为失焦或高光缺陷帧） | 0.996 | 0.766 | 0.759 |
+| 合计 | 100 | 598 个真值圆头像 | 0.978 | 0.883 | 0.876 |
+
+首轮基线暴露的待改进点（逐步测试开发清单）：
+- 真实 JPEG 截图上存在低 margin 错认（如 `case_003`：墨子→孙策、朵莉亚→墨子），需要加强特征或引入二次校验；
+- 合成界面上出现少量「猪八戒 / 程咬金 / 孙策」误检，需定位误检来源并收紧候选过滤；
+- 相机退化帧召回仅 76.6%（亮度漂移 / 模糊 / 高光导致），是下一阶段优化重点（亮度归一化、多阈值候选、连续增强配合更高的采样帧率）。
 
 ## 推荐模型（满分 100）
 
@@ -52,20 +82,27 @@ HonorDraft/
 │       ├── Models.swift                  # 数据模型 + 归一化区域
 │       ├── HeroCatalog.swift             # 从 App bundle 加载 heroes.json
 │       ├── Recommender.swift             # 加权评分引擎
-│       ├── HeroAvatarMatcher.swift       # Canny+霍夫圆 + 134 英雄头像特征匹配
+│       ├── HeroAvatarMatcher.swift       # Canny+霍夫圆 + 134 英雄头像特征匹配（三区域候选）
 │       ├── VisionRecognizer.swift        # 识别调度（头像优先，OCR 兜底）
-│       ├── CameraScanner.swift           # 自动取帧 + 连续帧去抖
-│       ├── ScanView.swift                # 取景预览 / 区域校准 / 相册识别
+│       ├── DraftTracker.swift            # 连续视频增强：跨帧证据累计 / 多帧投票 / 保持与新局判定
+│       ├── CameraScanner.swift           # 自动取帧 + 跳帧防堆积 + 接入 DraftTracker
+│       ├── ScanView.swift                # 取景预览 / 校准 / 相册识别 / 连续识别状态条
 │       ├── ContentView.swift             # iPad 双栏主界面
 │       ├── Resources/heroes.json         # 随 IPA 打包的数据副本（CI 自动同步）
 │       ├── Resources/avatars/            # 134 位英雄官方头像模板（646 KB）
-│       ├── Info.plist                    # 含相机、相册权限声明
+│       ├── Info.plist                    # 含相机、相册权限声明（v0.1.8 / build 8）
 │       └── HonorDraft.entitlements       # ldid 假签权限
 ├── assets/avatars/                       # 头像源图（100–200px，与 avatar_index.json 对应）
 ├── .github/workflows/build.yml           # GitHub Actions 云端编译 + ldid 假签 + IPA 产物
 └── tools/
     ├── avatar_match.py                   # PC 侧头像检测与特征匹配原型
     ├── eval_bp.py                        # 4 张真实 BP 截图识别率评测
+    ├── draft_tracker.py                  # DraftTracker 的 Python 参考实现
+    ├── verify_tracker.py                 # 连续视频增强定向测试（T1–T5）
+    ├── camera_sim.py                     # 摄像头退化模拟（透视/光照/模糊/噪点/JPEG）
+    ├── eval_temporal.py                  # 真实截图退化序列上的连续增强评测
+    ├── build_testset.py                  # 生成 100 条 BP 界面测试用例（real / composite / derived）
+    ├── run_testset.py                    # 测试集回归评测与失败明细
     ├── bp_eval_groundtruth.json          # 截图真值标注
     ├── bp_eval_circles.json              # 25 个真值圆心与英雄名
     ├── verify_recommender.py             # 推荐引擎参考实现与 BP 场景测试
@@ -74,7 +111,7 @@ HonorDraft/
 
 ## 构建与安装（Windows 无 Mac）
 
-1. 在本机运行验证：`python tools/verify_recommender.py` 与 `python tools/verify_ocr_matching.py`。
+1. 在本机运行验证：`python tools/verify_recommender.py`、`python tools/verify_ocr_matching.py`、`python tools/verify_tracker.py`。
 2. 把整个 `HonorDraft` 目录推到 GitHub 仓库的 `main` 分支。
 3. GitHub Actions 自动触发（或手动 Run workflow）：`macos-15` → `brew install xcodegen ldid` → `xcodegen generate` → `xcodebuild CODE_SIGNING_ALLOWED=NO` → `ldid -S` 假签 → 产出 `HonorDraft.ipa`。
 4. 下载 Artifact 中的 `HonorDraft.ipa`，用「文件」App 分享给 iPad 上的 **TrollStore** 永久安装。
@@ -82,7 +119,9 @@ HonorDraft/
 
 ## 已知限制与后续
 
-- **适用界面**：当前识别针对「禁用阶段」中央上下两排圆形头像（真实 BP 截图验证 25/25）；英雄池网格用的是皮肤海报，非头像图标，不作为识别输入。顶部两队小圆为玩家资料头像，不参与识别。
+- **适用界面**：当前识别针对「禁用阶段」中央上下两排圆形头像（PC 侧 OpenCV 原型 + Swift 等价仿真均为 25/25）；英雄池网格用的是方形海报卡，非头像图标，不作为识别输入。
+- **选人阶段左右列**：选人阶段双方已选英雄以**方形立绘卡片**出现在左右两列，现有 134 张官方圆形头像特征在卡面上区分度不足（实测 Top1 得分 0.5–0.7、与第二名 margin 接近 0，1 张可正确、4 张不可靠），因此 v0.1.8 的连续增强先在圆形头像区域生效（禁用区 + 已扩到左右列的圆形候选）；待补充卡面专用模板或改用卡片检测后，`DraftTracker` 的三区投票可直接复用。
+- **真机实测精度**：iPad mini 4（A8，iOS 15.1）上 v0.1.6 相册逐张实测唯一英雄召回 **16/19（84.2%）**、精确率 **16/18（88.9%）**，已识别出的英雄名 100% 正确；v0.1.8（连续视频增强）尚待在真机上复测。
 - **真机校准**：`ScanRegions` 默认值已按真实禁用界面布局预设，若分辨率或比例不同可通过校准滑块微调红/蓝/橙三框。
-- **A8 性能**：霍夫检测在宽 ≤640 的灰度图上进行，特征匹配 134 模板，纯 CPU；若掉帧可增大 `CameraScanner(interval:)`。
+- **A8 性能**：霍夫检测在宽 ≤640 的灰度图上进行，特征匹配 134 模板，纯 CPU；取帧间隔 1.2 秒且上一帧未完成时自动跳帧，若仍掉帧可增大 `CameraScanner(interval:)`。
 - **数据维护**：版本更新后只需改 `data/heroes.json`，CI 会自动同步进 IPA，无需改 Swift 代码。

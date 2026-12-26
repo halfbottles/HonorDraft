@@ -52,6 +52,7 @@ struct ScanView: View {
     @StateObject private var scanner = CameraScanner()
     @State private var regions = ScanRegions.load()
     @State private var lastResult = ScanResult()
+    @State private var progress: DraftTracker.Progress?
     @State private var status = "点击下方「开始自动扫描」并允许使用相机；识别结果会自动回填到主界面。"
     @State private var showCalibration = false
     @State private var showPhotoPicker = false
@@ -67,6 +68,9 @@ struct ScanView: View {
                     previewArea
                     controlBar
                     statusBanner
+                    if let p = progress {
+                        trackerBanner(p)
+                    }
                     if showCalibration {
                         calibrationPanel
                     }
@@ -88,10 +92,10 @@ struct ScanView: View {
     private var instructionText: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("操作步骤").font(.subheadline).fontWeight(.semibold)
-            Text("① 把 iPad 对准另一台设备的「禁用阶段」BP 界面（中央上下两排圆形头像）→ ② 点「开始自动扫描」或「相册截图识别」 → ③ 若红框没对齐禁用区，点「校准区域」调整 → ④ 识别结果自动回填，点右上角「应用结果」返回。")
+            Text("① 把 iPad 对准另一台设备的 BP 界面 → ② 点「开始自动扫描」后保持对准：从禁用阶段一直扫到逐个选人，程序会跨帧累计证据（单帧漏检/误检会被多帧投票纠正）→ ③ 若红框没对齐禁用区，点「校准区域」调整 → ④ 识别结果自动回填，点右上角「应用结果」返回。")
                 .font(.caption).foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("红框 = 中央禁用区 · 蓝框 = 左侧己方 · 橙框 = 右侧敌方。采用本机头像图像识别（134 位英雄模板），不操作游戏。")
+            Text("红框 = 中央禁用区 · 蓝框 = 左侧己方 · 橙框 = 右侧敌方。连续视频增强：同一英雄至少跨 2 帧稳定出现才确认；已确认的禁用/已选在个别帧漏检时保持不丢。纯本机头像识别，不操作游戏。")
                 .font(.caption2).foregroundColor(.accentColor)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -128,18 +132,45 @@ struct ScanView: View {
     }
 
     private var controlBar: some View {
-        HStack(spacing: 8) {
-            Button(scanner.isRunning ? "暂停扫描" : "开始自动扫描") {
-                if scanner.isRunning { scanner.stop() } else { scanner.start() }
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Button(scanner.isRunning ? "暂停扫描" : "开始自动扫描") {
+                    if scanner.isRunning { scanner.stop() } else { scanner.start() }
+                }
+                .buttonStyle(BorderedProminentButtonStyle())
+
+                Button("相册截图识别") { showPhotoPicker = true }
+                    .buttonStyle(BorderedButtonStyle())
             }
-            .buttonStyle(BorderedProminentButtonStyle())
+            HStack(spacing: 8) {
+                Button(showCalibration ? "收起校准" : "校准区域") { showCalibration.toggle() }
+                    .buttonStyle(BorderedButtonStyle())
 
-            Button("相册截图识别") { showPhotoPicker = true }
-                .buttonStyle(BorderedButtonStyle())
+                Button("重置累计") { scanner.resetTracking() }
+                    .buttonStyle(BorderedButtonStyle())
 
-            Button(showCalibration ? "收起校准" : "校准区域") { showCalibration.toggle() }
-                .buttonStyle(BorderedButtonStyle())
+                Text("重置累计 = 清空跨帧证据，新开一局时点")
+                    .font(.caption2).foregroundColor(.secondary)
+            }
         }
+    }
+
+    /// 连续视频增强状态条：展示当前帧号、单帧原始检出、跨帧确认结果与阶段
+    private func trackerBanner(_ p: DraftTracker.Progress) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                Image(systemName: "waveform.path.ecg").foregroundColor(.green)
+                Text("连续视频增强 · \(p.stage)").font(.caption).fontWeight(.medium)
+                Spacer()
+                Text("已扫 \(p.frameCount) 帧").font(.caption2).foregroundColor(.secondary)
+            }
+            Text("单帧原始：禁用 \(p.rawBanned) · 己方 \(p.rawAlly) · 敌方 \(p.rawEnemy)   →   多帧确认：禁用 \(p.stableBanned)/10 · 己方 \(p.stableAlly)/5 · 敌方 \(p.stableEnemy)/5")
+                .font(.caption2).foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(10)
+        .background(Color.green.opacity(0.10))
+        .cornerRadius(8)
     }
 
     private var cancelButton: some View {
@@ -156,7 +187,7 @@ struct ScanView: View {
 
     private var resultSummary: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("本次识别结果（实时回填主界面）").font(.subheadline).fontWeight(.medium)
+            Text("本次识别结果（跨帧确认后实时回填主界面）").font(.subheadline).fontWeight(.medium)
             resultLine("禁用", lastResult.banned, color: .red)
             resultLine("己方", lastResult.ally, color: .blue)
             resultLine("敌方", lastResult.enemy, color: .orange)
@@ -175,9 +206,14 @@ struct ScanView: View {
         scanner.regions = regions
         scanner.catalog = HeroCatalog.shared
         scanner.onStatus = { status = $0 }
+        scanner.onProgress = { p in progress = p }
         scanner.onResult = { result in
             lastResult = result
-            status = "已识别：禁用 \(result.banned.count) · 己方 \(result.ally.count) · 敌方 \(result.enemy.count)"
+            guard !result.isEmpty else {
+                status = "已清空累计，等待重新识别下一帧"
+                return
+            }
+            status = "多帧确认：禁用 \(result.banned.count) · 己方 \(result.ally.count) · 敌方 \(result.enemy.count)"
             onApply(result)
         }
     }
