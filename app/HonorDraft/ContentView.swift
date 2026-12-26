@@ -101,12 +101,12 @@ struct ContentView: View {
                             .font(.caption).foregroundColor(.secondary)
                     }
 
-                    guideStep(number: "1", color: .accentColor, title: "录入本局 BP",
-                              body: "点「自动扫描」把 iPad 对准另一台设备的选人界面，自动识别禁用与双方已选；识别不准时可「校准区域」或直接从相册选一张截图。也可点下方英雄格手动标记。")
+                    guideStep(number: "1", color: .accentColor, title: "选目标分路 + 录入本局 BP",
+                              body: "先在左侧选你要玩的目标分路，推荐只会围绕这一路分析；再点「自动扫描」把 iPad 对准另一台设备的选人界面，识别禁用与双方已选。识别不准可「校准区域」或相册选图，也可点英雄格手动标记。")
                     guideStep(number: "2", color: .blue, title: "查看实时推荐",
                               body: "右侧 Top 8 会根据禁用、双方已选和你指定的分路实时重排，并展示分路 / 强度 / 协同 / 克制 / 熟练五项分数与推荐理由。")
-                    guideStep(number: "3", color: .orange, title: "标记熟练英雄",
-                              body: "点推荐卡片上的 ★ 标记自己擅长的英雄，可提升其推荐权重；长按或点按英雄格可随时增删状态。")
+                    guideStep(number: "3", color: .orange, title: "标记熟练英雄（决定备选池）",
+                              body: "推荐只从你标记 ★ 的熟练英雄里产生——你真正会玩的才叫备选方案。在英雄库点按英雄格 →「标记熟练英雄」，再按局势分数选出本局最优。")
 
                     VStack(alignment: .leading, spacing: 8) {
                         Text("小提示").font(.subheadline).fontWeight(.medium)
@@ -212,7 +212,7 @@ struct ContentView: View {
                     }
 
                     actionRow(title: draft.masteries.contains(hero.id) ? "取消熟练标记" : "标记熟练英雄",
-                              detail: "提升该英雄在推荐中的权重（+6 分）", color: .yellow,
+                              detail: "加入你的备选池：只有熟练且适配目标分路的英雄才会被推荐", color: .yellow,
                               active: draft.masteries.contains(hero.id)) {
                         if draft.masteries.contains(hero.id) { draft.masteries.remove(hero.id) }
                         else { draft.masteries.insert(hero.id) }
@@ -331,8 +331,8 @@ struct ContentView: View {
             HStack(alignment: .top, spacing: 8) {
                 Image(systemName: "info.circle.fill").foregroundColor(.accentColor)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("第 1 步 · 录入本局 BP").font(.subheadline).fontWeight(.semibold)
-                    Text("自动扫描识别另一台设备的 BP 画面，或点按英雄格手动标记。全部在本机完成，不操作游戏。")
+                    Text("第 1 步 · 选目标分路 + 录入本局 BP").font(.subheadline).fontWeight(.semibold)
+                    Text("先选你要玩的分路并标记熟练英雄（备选只来自这两者的交集）；再自动扫描 BP 画面或点按英雄格手动标记。全部在本机完成，不操作游戏。")
                         .font(.caption).foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(scanStatus).font(.caption).foregroundColor(.accentColor)
@@ -360,8 +360,8 @@ struct ContentView: View {
     private var laneSection: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("指定分路（可选）").font(.headline)
-                Text("只考虑你打算玩的位置").font(.caption2).foregroundColor(.secondary)
+                Text("目标分路（你的位置）").font(.headline)
+                Text("只分析这一路").font(.caption2).foregroundColor(.secondary)
             }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
@@ -476,30 +476,48 @@ struct ContentView: View {
 
     // MARK: - 右侧推荐面板
 
+    private func hintCard(_ text: String) -> some View {
+        HStack(alignment: .top, spacing: 6) {
+            Image(systemName: "lightbulb").foregroundColor(.orange)
+            Text(text).font(.caption).foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(10)
+        .background(Color.orange.opacity(0.10))
+        .cornerRadius(8)
+    }
+
     private var recommendationPanel: some View {
         let diag = Recommender.diagnosis(in: catalog, draft: draft)
+        let laneOpponents: [String] = draft.focusLane.isEmpty ? [] : draft.enemyPicks.filter {
+            (catalog.byId[$0]?.lanes ?? []).contains(draft.focusLane)
+        }
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("第 2 步 · 推荐英雄 Top 8").font(.title3).fontWeight(.medium)
+                Text("第 2 步 · 推荐备选（\(recommendations.count) 位）").font(.title3).fontWeight(.medium)
                 Spacer()
                 Text(catalog.season).font(.caption2).foregroundColor(.secondary)
             }
-            Text("点按 ★ 标记熟练英雄可提升权重；分数越高越适合当前局势。")
+            Text("备选池 = 适配目标分路 ∩ 你标记的熟练英雄；再按强度 / 协同 / 克制排出本局最优。")
                 .font(.caption2).foregroundColor(.secondary)
 
-            if !hasDraftInput {
-                HStack(alignment: .top, spacing: 6) {
-                    Image(systemName: "lightbulb").foregroundColor(.orange)
-                    Text("尚未录入 BP，当前仅按综合强度排序；录入禁用与双方已选后，推荐会贴合本局局势。")
-                        .font(.caption).foregroundColor(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(10)
-                .background(Color.orange.opacity(0.10))
-                .cornerRadius(8)
+            if draft.focusLane.isEmpty {
+                hintCard("尚未选择目标分路：在左侧点选你要玩的位置，推荐只分析这一路，对位克制也只看这一路。")
+            } else if draft.masteries.isEmpty {
+                hintCard("尚未标记熟练英雄：点按左侧英雄格 →「标记熟练英雄」。备选只来自你熟悉的英雄，不会推荐你不会玩的 T0。")
+            } else if recommendations.isEmpty {
+                hintCard("你标记熟练的英雄里没有适配 \(draft.focusLane) 的，或已被禁用 / 选中。可在左侧补标该分路熟练英雄，或换一个目标分路。")
+            } else if !hasDraftInput {
+                hintCard("当前未录入 BP，按目标分路熟练英雄的综合强度排序；录入禁用与双方已选后会贴合本局局势。")
             }
 
             VStack(alignment: .leading, spacing: 6) {
+                if !draft.focusLane.isEmpty {
+                    Text("目标分路：\(draft.focusLane) · 该路对位敌方：" +
+                        (laneOpponents.isEmpty ? "暂无" : laneOpponents.map { catalog.name(of: $0) }.joined(separator: "、")))
+                        .font(.caption).foregroundColor(.accentColor)
+                }
+                Text("熟练池：\(draft.masteries.count) 位（仅熟练英雄进入推荐）").font(.caption)
                 Text("己方缺口：" + (diag.missing.isEmpty ? "功能齐全" : diag.missing.map { catalog.tagLabel($0) }.joined(separator: "、")))
                     .font(.caption)
                 Text("敌方威胁：" + (diag.threats.isEmpty ? "暂无明显特征" : diag.threats.map { catalog.tagLabel($0) }.joined(separator: "、")))
@@ -510,7 +528,7 @@ struct ContentView: View {
             .background(Color(UIColor.secondarySystemBackground))
             .cornerRadius(8)
 
-            Text("评分权重：分路 32 · 强度 24 · 协同 22 · 克制 16 · 熟练 6")
+            Text("准入分：目标分路 32 · 熟练池 6 ｜ 局势分：强度 24 · 协同 22 · 克制 16")
                 .font(.caption2).foregroundColor(.secondary)
 
             ScrollView {

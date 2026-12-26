@@ -21,31 +21,27 @@ def load_catalog():
 def rank(d, by_id, draft, limit=8):
     excluded = set(draft["banned"]) | set(draft["ally"]) | set(draft["enemy"])
     ally_set = set(draft["ally"])
-    ally_lanes = {l for aid in draft["ally"] for l in by_id[aid]["lanes"]}
     ally_tags = {t for aid in draft["ally"] for t in by_id[aid]["tags"]}
     enemy_tags = {t for eid in draft["enemy"] for t in by_id[eid]["tags"]}
     focus = draft.get("focusLane", "")
+    masteries = set(draft.get("masteries", []))
+    # 只围绕目标分路分析：准入过滤 + 目标分路对位敌人
+    lane_opponents = [e for e in draft["enemy"] if focus in by_id[e]["lanes"]] if focus else []
 
     out = []
     for h in d["heroes"]:
         if h["id"] in excluded:
             continue
-        reasons = []
         cand = set(h["lanes"])
+        if focus and focus not in cand:
+            continue
+        # 熟练池准入：仅从用户标记熟练的英雄中产生备选
+        if h["id"] not in masteries:
+            continue
+        reasons = []
+        lane_score = 32.0
         if focus:
-            if focus in cand:
-                lane_score = 20.0 if focus in ally_lanes else 32.0
-                reasons.append("可摇摆至目标分路" if focus in ally_lanes else "命中你指定的" + focus)
-            else:
-                lane_score = 0.0 if cand.issubset(ally_lanes) else 8.0
-        else:
-            open_lanes = cand - ally_lanes
-            if open_lanes:
-                lane_score = 32.0
-                reasons.append("可补" + "/".join(sorted(open_lanes)) + "缺口")
-            else:
-                lane_score = 6.0
-                reasons.append("分路已被己方覆盖，仅作摇摆")
+            reasons.append("适配目标" + focus)
 
         tier_score = {0: 16.0, 1: 11.0}.get(h["tier"], 6.0)
         win_score = max(0.0, min(8.0, (h["winRate"] - 50.0) / 5.0 * 8.0))
@@ -63,8 +59,7 @@ def rank(d, by_id, draft, limit=8):
             reasons.append("补足" + d["tags"][t])
 
         counter_score = 0.0
-        opponents = [e for e in draft["enemy"] if set(by_id[e]["lanes"]) & cand]
-        direct = [e for e in opponents if e in h["counters"]]
+        direct = [e for e in lane_opponents if e in h["counters"]]
         counter_score += min(10.0, len(direct) * 5.0)
         for e in direct[:2]:
             reasons.append("对位克制" + by_id[e]["name"])
@@ -76,10 +71,7 @@ def rank(d, by_id, draft, limit=8):
             reasons.append("反制敌方突进")
         counter_score = min(16.0, counter_score)
 
-        mastery_score = 6.0 if h["id"] in draft.get("masteries", []) else 0.0
-        if mastery_score:
-            reasons.append("你的熟练英雄")
-
+        mastery_score = 6.0
         total = lane_score + power_score + synergy_score + counter_score + mastery_score
         out.append({
             "hero": h, "lane": lane_score, "power": power_score,
@@ -91,8 +83,17 @@ def rank(d, by_id, draft, limit=8):
 
 
 def scenario(name, draft, d, by_id):
+    res = rank(d, by_id, draft)
+    focus = draft.get("focusLane", "")
+    masteries = set(draft.get("masteries", []))
+    for r in res:
+        assert r["hero"]["id"] in masteries, "出现未标记熟练的英雄"
+        assert not focus or focus in r["hero"]["lanes"], "出现不适配目标分路的英雄"
+        assert r["hero"]["id"] not in set(draft["banned"]) | set(draft["ally"]) | set(draft["enemy"])
     print("\n=== %s ===" % name)
-    for i, r in enumerate(rank(d, by_id, draft), 1):
+    if not res:
+        print("（无符合条件的熟练英雄）")
+    for i, r in enumerate(res, 1):
         print("%d. %-5s %5.1f  [分路%4.0f 强度%4.1f 协同%4.0f 克制%4.0f 熟练%3.0f]  %s"
               % (i, r["hero"]["name"], r["total"], r["lane"], r["power"],
                  r["synergy"], r["counter"], r["mastery"], " · ".join(r["reasons"])))
@@ -108,18 +109,23 @@ def main():
         assert all(t in d["tags"] for t in h["tags"]), "无效标签 %s" % h["id"]
     print("数据校验通过：%d 位英雄，%d 个标签，全部引用有效" % (len(d["heroes"]), len(d["tags"])))
 
-    scenario("场景 1 · 空 BP（版本强度主导）", {"banned": [], "ally": [], "enemy": []}, d, by_id)
-    scenario("场景 2 · 己方缺对抗路/游走，敌方偏回复", {
-        "banned": ["dayu", "shaosiyuan", "jing", "machao"],
-        "ally": ["yunying", "zhenji", "direnjie"],
-        "enemy": ["baiqi", "haiyue", "dunshan"],
-        "masteries": ["dayu"],
+    scenario("场景 1 · 空 BP + 熟练池 5 人（综合强度排序）", {
+        "banned": [], "ally": [], "enemy": [],
+        "masteries": ["dayu", "shaosiyuan", "yunying", "dunshan", "baiqi"],
     }, d, by_id)
-    scenario("场景 3 · 指定游走，敌方高回复高突进", {
+    scenario("场景 2 · 目标分路「游走」+ 敌方高回复高突进", {
         "banned": ["dayu", "shaosiyuan", "dunshan"],
         "ally": ["machao", "shenmengxi", "aoyin"],
         "enemy": ["minyue", "chengyaojin", "jing", "houyi"],
         "focusLane": "游走",
+        "masteries": ["yunying", "zhangfei", "zhuangzhou", "jiangziya", "sulie"],
+    }, d, by_id)
+    scenario("场景 3 · 目标分路「对抗路」，只算该路对位", {
+        "banned": ["dayu", "shaosiyuan", "dunshan"],
+        "ally": ["shenmengxi", "aoyin", "zhangfei"],
+        "enemy": ["jing", "houyi", "baiqi", "yao"],
+        "focusLane": "对抗路",
+        "masteries": ["yunying", "machao", "minyue", "luban", "sunwukong"],
     }, d, by_id)
     return 0
 

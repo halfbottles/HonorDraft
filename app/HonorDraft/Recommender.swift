@@ -1,7 +1,8 @@
 import Foundation
 
 /// 可解释的加权评分引擎（满分 100）
-/// 分路缺口 32 + 版本强度 24 + 阵容协同 22 + 对位克制 16 + 熟练度 6
+/// 准入分：目标分路 32 + 熟练池 6；局势分：版本强度 24 + 阵容协同 22 + 对位克制 16
+/// 候选集 = 适配目标分路 ∩ 用户标记熟练，剔除 Ban 与双方已选
 enum Recommender {
 
     private static let keyTags = [
@@ -12,36 +13,32 @@ enum Recommender {
     static func rank(in catalog: HeroCatalog, draft: DraftState, limit: Int = 8) -> [ScoreBreakdown] {
         let excluded = draft.allPickedOrBanned
         let allySet = Set(draft.allyPicks)
-        let allyLanes = Set(draft.allyPicks.flatMap { catalog.byId[$0]?.lanes ?? [] })
         let allyTags = Set(draft.allyPicks.flatMap { catalog.byId[$0]?.tags ?? [] })
         let enemyTags = Set(draft.enemyPicks.flatMap { catalog.byId[$0]?.tags ?? [] })
+
+        /// 目标分路（focusLane）是唯一的分析视角：
+        /// 选定后只保留能打该分路的英雄，且对位克制只统计该分路的敌方英雄。
+        /// 熟练池（masteries）是第二道准入：玩家只从自己会玩的英雄里选备选。
+        let targetLane = draft.focusLane
+        let masteries = draft.masteries
+        let laneOpponents = targetLane.isEmpty ? [] : draft.enemyPicks.filter {
+            (catalog.byId[$0]?.lanes ?? []).contains(targetLane)
+        }
 
         var results: [ScoreBreakdown] = []
 
         for hero in catalog.heroes {
             if excluded.contains(hero.id) { continue }
+            let candidateLanes = Set(hero.lanes)
+            if !targetLane.isEmpty && !candidateLanes.contains(targetLane) { continue }
+            if !masteries.contains(hero.id) { continue }
 
             var reasons: [String] = []
 
-            // 1. 分路缺口（0-32）
-            let laneScore: Double
-            let candidateLanes = Set(hero.lanes)
-            if !draft.focusLane.isEmpty {
-                if candidateLanes.contains(draft.focusLane) {
-                    laneScore = allyLanes.contains(draft.focusLane) ? 20 : 32
-                    reasons.append(allyLanes.contains(draft.focusLane) ? "可摇摆至目标分路" : "命中你指定的\(draft.focusLane)")
-                } else {
-                    laneScore = candidateLanes.subtracting(allyLanes).isEmpty ? 0 : 8
-                }
-            } else {
-                let openLanes = candidateLanes.subtracting(allyLanes)
-                if !openLanes.isEmpty {
-                    laneScore = 32
-                    reasons.append("可补" + openLanes.sorted().joined(separator: "/") + "缺口")
-                } else {
-                    laneScore = 6
-                    reasons.append("分路已被己方覆盖，仅作摇摆")
-                }
+            // 1. 目标分路适配（0-32，准入分：能打目标分路即得满，其余不参与推荐）
+            let laneScore: Double = 32
+            if !targetLane.isEmpty {
+                reasons.append("适配目标\(targetLane)")
             }
 
             // 2. 版本强度（0-24）
@@ -63,11 +60,8 @@ enum Recommender {
                 reasons.append("补足\(catalog.tagLabel(tag))")
             }
 
-            // 4. 对位克制（0-16）
+            // 4. 对位克制（0-16）：只针对目标分路上的敌方英雄
             var counterScore = 0.0
-            let laneOpponents = draft.enemyPicks.filter { enemyId in
-                !Set(catalog.byId[enemyId]?.lanes ?? []).intersection(candidateLanes).isEmpty
-            }
             let direct = laneOpponents.filter { hero.counters.contains($0) }
             counterScore += min(10, Double(direct.count) * 5)
             for enemyId in direct.prefix(2) {
@@ -83,9 +77,8 @@ enum Recommender {
             }
             counterScore = min(16, counterScore)
 
-            // 5. 熟练度（0-6）
-            let masteryScore: Double = draft.masteries.contains(hero.id) ? 6 : 0
-            if masteryScore > 0 { reasons.append("你的熟练英雄") }
+            // 5. 熟练池准入（0-6）：所有入选候选均为熟练英雄，得固定准入分
+            let masteryScore: Double = 6
 
             let total = laneScore + powerScore + synergyScore + counterScore + masteryScore
             results.append(ScoreBreakdown(
