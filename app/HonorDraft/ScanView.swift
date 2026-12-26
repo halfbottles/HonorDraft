@@ -3,7 +3,7 @@ import SwiftUI
 import UIKit
 
 extension ScanRegions {
-    private static let storeKey = "honordraft.scanRegions.v2"
+    private static let storeKey = "honordraft.scanRegions.v3"
 
     static func load() -> ScanRegions {
         guard let data = UserDefaults.standard.data(forKey: storeKey),
