@@ -10,7 +10,8 @@ import Foundation
 /// 2. 至少跨 2 帧出现、证据分达阈值、平均置信度达标才「确认」；
 /// 3. 已确认项采用慢衰减（约 100 帧才释放），选人阶段逐帧漏检不会丢失；
 /// 4. 同一英雄不会同时出现在两个区域；每区有容量上限（禁用 10、双方各 5）；
-/// 5. 连续多帧出现与已确认禁用完全不同的禁用画面时，判定为新开一局并清零。
+/// 5. 同区域同一槽位出现两个不同英雄（模糊帧把刘备认成蚩奼）时，只保留证据分更高的那个；
+/// 6. 连续多帧出现与已确认禁用完全不同的禁用画面时，判定为新开一局并清零。
 ///
 /// 纯本地计算：只处理识别结果，不读取游戏内存、不发送任何控制指令。
 final class DraftTracker {
@@ -39,6 +40,10 @@ final class DraftTracker {
         var newRoundFrames: Int = 6
         var newRoundMinObservations: Int = 3
         var newRoundMaxOverlapRatio: Double = 0.5
+        /// 同区域同槽位冲突：两个不同英雄的确认位置落在同一头像槽（|dx|、|dy| 均小于阈值，归一化坐标）
+        /// 时只保留证据分更高的那个（例如模糊帧把刘备认成蚩奼，两个都累计够票时只留一个）
+        var slotDedupeDx: Double = 0.045
+        var slotDedupeDy: Double = 0.045
     }
 
     enum Zone: String, CaseIterable {
@@ -268,6 +273,11 @@ final class DraftTracker {
             guard !used.contains(e.heroId) else { continue }
             let cap = e.zone == .banned ? config.bannedCapacity : config.sideCapacity
             guard (picked[e.zone]?.count ?? 0) < cap else { continue }
+            // 同一槽位两个不同英雄（模糊帧易混：刘备/蚩奼、庄周/少司缘）：只保留证据分更高的那个
+            let conflict = (picked[e.zone] ?? []).contains { p in
+                abs(e.x - p.x) <= config.slotDedupeDx && abs(e.y - p.y) <= config.slotDedupeDy
+            }
+            if conflict { continue }
             used.insert(e.heroId)
             picked[e.zone, default: []].append(e)
         }

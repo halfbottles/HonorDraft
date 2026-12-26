@@ -15,9 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 IMG_DIR = Path(r"C:\Users\guhoo\WorkBuddy\2026-12-25-09-34-16\searched-images")
 
 
-def evaluate(matcher: AvatarMatcher, min_score=0.55, min_margin=0.08,
-             min_luma_std=30.0, roi=(0.22, 0.10, 0.78, 0.90),
-             param2_levels=(12, 16, 20, 24, 28), verbose=False) -> dict:
+def evaluate(matcher: AvatarMatcher, min_score=0.50, min_margin=0.045,
+             min_luma_std=20.0, roi=(0.22, 0.10, 0.78, 0.90),
+             param2=0.7, verbose=False) -> dict:
     gt_all = json.loads((ROOT / "tools" / "bp_eval_circles.json").read_text(encoding="utf-8"))
     cases = json.loads((ROOT / "tools" / "bp_eval_groundtruth.json").read_text(encoding="utf-8"))
     tp = fp = fn = top1 = top3 = 0
@@ -32,7 +32,7 @@ def evaluate(matcher: AvatarMatcher, min_score=0.55, min_margin=0.08,
         matched_gt = set()
         hits = []
         for r in analyze(img, matcher, min_score=min_score, min_margin=min_margin,
-                         min_luma_std=min_luma_std, roi=roi, param2_levels=param2_levels):
+                         min_luma_std=min_luma_std, roi=roi, param2=param2):
             best = None
             for i, t in enumerate(truth):
                 if i in matched_gt:

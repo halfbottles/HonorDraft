@@ -160,7 +160,8 @@ struct ScanView: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
                 Image(systemName: "waveform.path.ecg").foregroundColor(.green)
-                Text("连续视频增强 · \(p.stage)").font(.caption).fontWeight(.medium)
+                Text("连续视频增强 · \(scanner.isRunning ? p.stage : "已暂停（累计保留，可继续或重置）")")
+                    .font(.caption).fontWeight(.medium)
                 Spacer()
                 Text("已扫 \(p.frameCount) 帧").font(.caption2).foregroundColor(.secondary)
             }

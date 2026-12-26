@@ -26,6 +26,9 @@ class TrackerConfig:
     new_round_frames: int = 6
     new_round_min_observations: int = 3
     new_round_max_overlap_ratio: float = 0.5
+    # 同区域同槽位冲突：两个不同英雄的确认位置落在同一头像槽（|dx|、|dy| 均小于阈值）时只保留证据高的
+    slot_dedupe_dx: float = 0.045
+    slot_dedupe_dy: float = 0.045
 
 
 ZONES = ("banned", "ally", "enemy")
@@ -173,6 +176,10 @@ class DraftTracker:
                 continue
             cap = cfg.banned_capacity if e.zone == "banned" else cfg.side_capacity
             if len(picked[e.zone]) >= cap:
+                continue
+            # 同一槽位出现两个不同英雄（例如模糊帧把刘备认成蚩奼），只保留证据分更高的那个
+            if any(abs(e.x - p.x) <= cfg.slot_dedupe_dx and abs(e.y - p.y) <= cfg.slot_dedupe_dy
+                   for p in picked[e.zone]):
                 continue
             used.add(e.hero_id)
             picked[e.zone].append(e)

@@ -7,6 +7,7 @@
   T3 整段画面丢失（切到英雄池/反光/失焦）：已确认结果保持不丢
   T4 新开一局：禁用画面与旧局几乎不重叠 → 自动清零重来
   T5 低置信度需更多帧才确认；同英雄不会同时出现在两个区域
+  T6 同槽位冲突：两个英雄落在同一头像槽时只保留证据分高的那个，不同槽位互不影响
 
 Swift 端 app/HonorDraft/DraftTracker.swift 与 tools/draft_tracker.py 共用同一套常数与流程。
 """
@@ -187,6 +188,29 @@ def test_confidence_and_dedupe(rng: random.Random) -> dict:
             "banned": sorted(in_banned), "ally": sorted(in_ally), "pass": ok}
 
 
+# ---------------------------------------------------------------- T6
+def test_slot_conflict(rng: random.Random) -> dict:
+    """同一槽位出现两个不同英雄（模糊帧把刘备认成蚩奼）：只保留证据分更高的那个；不同槽位不受影响。"""
+    tr = DraftTracker()
+    for _ in range(4):
+        tr.ingest(ScanResult(banned=[
+            Observation("刘备", "刘备", 0.66, 0.52, 0.36),
+            Observation("蚩奼", "蚩奼", 0.60, 0.525, 0.362),
+            Observation("庄周", "庄周", 0.80, 0.30, 0.36),
+        ]))
+    kept = sorted(names(tr.snapshot, "banned"))
+    # 只有蚩奼证据更强时才应改留蚩奼
+    tr2 = DraftTracker()
+    for _ in range(4):
+        tr2.ingest(ScanResult(banned=[
+            Observation("刘备", "刘备", 0.58, 0.52, 0.36),
+            Observation("蚩奼", "蚩奼", 0.72, 0.52, 0.36),
+        ]))
+    kept2 = sorted(names(tr2.snapshot, "banned"))
+    ok = kept == sorted(["庄周", "刘备"]) and kept2 == ["蚩奼"]
+    return {"kept": kept, "kept_when_chicha_stronger": kept2, "pass": ok}
+
+
 def main() -> int:
     rng = random.Random(20261226)
     results = {
@@ -195,6 +219,7 @@ def main() -> int:
         "T3_blackout_keeps_result": test_blackout_keeps_result(rng),
         "T4_new_round_reset": test_new_round_reset(rng),
         "T5_confidence_and_dedupe": test_confidence_and_dedupe(rng),
+        "T6_slot_conflict": test_slot_conflict(rng),
     }
     all_pass = True
     for name, r in results.items():

@@ -159,67 +159,122 @@ def refine_radius(img: np.ndarray, x: float, y: float, r: float) -> float:
 def detect_circles(img: np.ndarray, roi: tuple[float, float, float, float] = (0.22, 0.10, 0.78, 0.90),
                    min_r_frac: float = 0.045, max_r_frac: float = 0.105,
                    require_ring: bool = False, refine: bool = False,
-                   param2_levels: tuple[int, ...] = (12, 16, 20, 24, 28)) -> list[dict]:
-    """多档 Hough 检测 + 聚类去重 + 色环过滤。"""
+                   param1: float = 200.0, param2: float = 0.7, dp: float = 1.5,
+                   min_dist_frac: float = 0.036, **_legacy) -> list[dict]:
+    """霍夫圆检测（HOUGH_GRADIENT_ALT）+ 同心圆去重 + ROI 过滤。
+
+    为什么用 ALT：旧的多档 HOUGH_GRADIENT 在相机退化帧（降采样到 320-700px、轻模糊）
+    上半径估计漂移 15%-25%，圆心偶尔偏 3-8px，导致裁切错位、匹配分掉到阈值以下；
+    ALT 用归一化梯度 + 圆形完美度，半径/圆心误差基本在 1-3px 内，且更快。
+    ALT 对同一头像可能给出内圈/外圈两个同心圆（半径约差 25%），这里按圆心邻近聚类，
+    簇内取半径中位数对应的那个候选，避免同一头像被重复计为两次识别。
+    """
     h, w = img.shape[:2]
     gray = cv2.medianBlur(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), 5)
-    raw = []
-    for p2 in param2_levels:
-        cs = cv2.HoughCircles(
-            gray, cv2.HOUGH_GRADIENT, dp=1,
-            minDist=max(28, int(w * 0.045)), param1=100, param2=p2,
-            minRadius=int(min(w, h) * min_r_frac), maxRadius=int(min(w, h) * max_r_frac),
-        )
-        if cs is not None:
-            raw.extend([tuple(map(float, c)) for c in cs[0]])
-    # 高 param2 的检测更可靠：同位置簇按 votes 排序，取中位半径
+    r_min = max(4, int(min(w, h) * min_r_frac))
+    r_max = max(r_min + 2, int(min(w, h) * max_r_frac))
+    cs = cv2.HoughCircles(
+        gray, cv2.HOUGH_GRADIENT_ALT, dp=dp,
+        minDist=max(24, int(w * min_dist_frac)), param1=param1, param2=param2,
+        minRadius=r_min, maxRadius=r_max,
+    )
+    if cs is None:
+        return []
     clusters: list[list[tuple[float, float, float]]] = []
-    for x, y, r in raw:
+    for x, y, r in [(float(a), float(b), float(c)) for a, b, c in cs[0]]:
+        if not (0 <= x < w and 0 <= y < h):
+            continue
+        placed = False
         for cl in clusters:
-            cx, cy, _ = np.mean(cl, axis=0)
-            if (x - cx) ** 2 + (y - cy) ** 2 < (max(8, r * 0.35)) ** 2:
+            cx = sum(p[0] for p in cl) / len(cl)
+            cy = sum(p[1] for p in cl) / len(cl)
+            cr = sum(p[2] for p in cl) / len(cl)
+            if (x - cx) ** 2 + (y - cy) ** 2 <= max(10.0, 0.45 * max(r, cr)) ** 2:
                 cl.append((x, y, r))
+                placed = True
                 break
-        else:
+        if not placed:
             clusters.append([(x, y, r)])
-    clusters.sort(key=lambda cl: -len(cl))
-    out = []
     x0, y0, x1, y1 = roi[0] * w, roi[1] * h, roi[2] * w, roi[3] * h
+    out = []
     for cl in clusters:
-        x, y = float(np.mean([c[0] for c in cl])), float(np.mean([c[1] for c in cl]))
-        r = float(np.median([c[2] for c in cl]))
+        rs = sorted(p[2] for p in cl)
+        med = rs[len(rs) // 2]
+        x, y, r = min(cl, key=lambda p: abs(p[2] - med))
         if not (x0 <= x <= x1 and y0 <= y <= y1):
             continue
-        if refine:
-            r = refine_radius(img, x, y, r)
         color, strength = ring_color(img, x, y, r)
         if require_ring and color == "none":
             continue
         out.append({"x": round(x, 1), "y": round(y, 1), "r": round(r, 1),
-                    "ring": color, "ring_strength": strength, "votes": len(cl)})
+                    "ring": color, "ring_strength": strength, "votes": 1})
     # 按行分组后从左到右排序，便于对应禁用/己方排
     out.sort(key=lambda c: (round(c["y"] / (0.06 * h)), c["x"]))
     return out
 
 
+def _crop_stats(img: np.ndarray, x: float, y: float, r: float, crop_ratio: float):
+    """返回 (luma_std, a_std, b_std) 与裁切图；用于空位/文字区过滤。"""
+    crop = circle_crop(img, x, y, r, ratio=crop_ratio)
+    lab = cv2.cvtColor(crop, cv2.COLOR_BGR2LAB)
+    L = lab[:, :, 0][DISC_BOOL].astype(np.float32)
+    A = lab[:, :, 1][DISC_BOOL].astype(np.float32)
+    B = lab[:, :, 2][DISC_BOOL].astype(np.float32)
+    return float(L.std()), float(A.std()), float(B.std()), crop
+
+
+def _is_blank_slot(luma_std: float, a_std: float, b_std: float,
+                   min_luma_std: float, min_chroma_std: float = 3.0) -> bool:
+    """空禁用位（圆环里只有一个「禁止」占位图标）亮度与色度方差都很低。
+
+    实测空位：luma_std≈18、a_std≈2、b_std≈1；真实头像即使失焦/模糊：a_std 或 b_std ≥3.5。
+    单看亮度方差会和模糊头像重叠（模糊头像可到 21），所以再叠加「a/b 通道方差同时很低」这一条。
+    """
+    if luma_std < min_luma_std:
+        return True
+    return a_std < min_chroma_std and b_std < min_chroma_std
+
+
 def analyze(img: np.ndarray, matcher: AvatarMatcher,
-            min_score: float = 0.55, min_margin: float = 0.08,
-            min_luma_std: float = 30.0, crop_ratio: float = 0.88,
+            min_score: float = 0.50, min_margin: float = 0.045,
+            min_luma_std: float = 20.0, crop_ratio: float = 0.84,
+            refine: bool = True, refine_offsets: tuple[float, ...] = (-3.0, -1.5, 0.0, 1.5, 3.0),
+            refine_drs: tuple[float, ...] = (-2.0, 0.0, 2.0),
             **kwargs) -> list[dict]:
-    """检测 + 匹配 + 置信度/纹理过滤（剔除空禁用位、文字区等误检）。"""
+    """检测 + 匹配 + 置信度/纹理过滤（剔除空禁用位、文字区等误检）。
+
+    默认阈值随 ALT 圆定位一起标定（见 tools/run_testset.py 的 100 条回归集）：
+    ALT 半径通常比真实头像圆外沿大 10%-20%，裁切比例 0.80 正好落在头像面内。
+    refine=True 时对每个圆心做 ±2px 平移、±1px 半径的局部搜索（与 iOS 端 HeroAvatarMatcher
+    的局部搜索一致），按 score + 0.5*margin 选最优位置：相机退化帧上圆定位差 1-2px 就会让
+    易混头像（刘备/蚩奼、庄周/少司缘）翻盘，局部搜索能明显把票拉回正确英雄。
+    """
     circles = detect_circles(img, **kwargs)
     results = []
     for c in circles:
-        crop = circle_crop(img, c["x"], c["y"], c["r"], ratio=crop_ratio)
-        lab = cv2.cvtColor(crop, cv2.COLOR_BGR2LAB)
-        luma_std = float(lab[:, :, 0][DISC_BOOL].std())
-        if luma_std < min_luma_std:
+        offsets = refine_offsets if refine else (0.0,)
+        drs = refine_drs if refine else (0.0,)
+        best = None
+        for dy in offsets:
+            for dx in offsets:
+                for dr in drs:
+                    px, py, pr = c["x"] + dx, c["y"] + dy, c["r"] + dr
+                    luma_std, a_std, b_std, crop = _crop_stats(img, px, py, pr, crop_ratio)
+                    if _is_blank_slot(luma_std, a_std, b_std, min_luma_std):
+                        continue
+                    top, margin = matcher.match(crop, topk=3)
+                    key = top[0]["score"] + 0.5 * margin
+                    if best is None or key > best[0]:
+                        best = (key, {"x": round(px, 1), "y": round(py, 1), "r": round(pr, 1),
+                                      "ring": c["ring"], "ring_strength": c["ring_strength"],
+                                      "votes": c.get("votes", 1), "top": top, "margin": margin,
+                                      "luma_std": round(luma_std, 1)})
+        if best is None:
             continue
-        top, margin = matcher.match(crop, topk=3)
-        if top[0]["score"] < min_score or margin < min_margin:
+        r = best[1]
+        if r["top"][0]["score"] < min_score or r["margin"] < min_margin:
             continue
-        results.append({**c, "top": top, "margin": margin,
-                        "luma_std": round(luma_std, 1)})
+        results.append(r)
     return results
 
 

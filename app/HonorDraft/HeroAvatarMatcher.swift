@@ -257,19 +257,32 @@ enum HeroAvatarMatcher {
         return dst
     }
 
-    private static func lumaStd(of img: RGBAImage) -> Float {
-        var sum: Float = 0
-        var sum2: Float = 0
+    /// 圆内（头像圆盘）的 Lab 三通道标准差：L 为 0..100 量纲，a/b 与 OpenCV 8bit Lab 同量纲。
+    /// 空禁用位（只有「禁止」占位图标）三个通道方差都低；模糊/失焦的真实头像 L 方差可降到 8 左右，
+    /// 但 a/b 方差仍明显高于空位，所以识别时用「L 方差下限 + a/b 方差不能同时过低」两条一起挡。
+    private static func stats(of img: RGBAImage) -> (luma: Float, a: Float, b: Float) {
+        var sL: Float = 0, sL2: Float = 0, sA: Float = 0, sA2: Float = 0, sB: Float = 0, sB2: Float = 0
         var n: Float = 0
         for y in 0..<size {
             for x in 0..<size where discMask[y * size + x] {
                 let i = (y * size + x) * 4
-                let L = bgrToLab(b: img.bytes[i], g: img.bytes[i + 1], r: img.bytes[i + 2]).0
-                sum += L; sum2 += L * L; n += 1
+                let (L, a, b) = bgrToLab(b: img.bytes[i], g: img.bytes[i + 1], r: img.bytes[i + 2])
+                sL += L; sL2 += L * L
+                sA += a; sA2 += a * a
+                sB += b; sB2 += b * b
+                n += 1
             }
         }
-        guard n > 0 else { return 0 }
-        return sqrt(max(0, sum2 / n - (sum / n) * (sum / n)))
+        guard n > 0 else { return (0, 0, 0) }
+        return (sqrt(max(0, sL2 / n - (sL / n) * (sL / n))),
+                sqrt(max(0, sA2 / n - (sA / n) * (sA / n))),
+                sqrt(max(0, sB2 / n - (sB / n) * (sB / n))))
+    }
+
+    private static func isBlankSlot(_ st: (luma: Float, a: Float, b: Float)) -> Bool {
+        // 实测：空禁用位 luma≈7.4、a≈2、b≈1（本函数量纲）；失焦头像 luma≥8、a/b 至少一个 ≥3.5
+        if st.luma < 8.5 { return true }
+        return st.a < 3.0 && st.b < 3.0
     }
 
     private static func similarity(_ a: AvatarFeature, _ b: AvatarFeature) -> Float {
@@ -293,8 +306,9 @@ enum HeroAvatarMatcher {
     }
 
     private static func match(_ crop: RGBAImage) -> Match? {
-        // Lab L 为 0..100 量纲：真值头像范围 12.95..27.57，空禁用位/文字区 < 10.1
-        if lumaStd(of: crop) < 11.8 { return nil }
+        // 空禁用位 / 文字区过滤（亮度方差 + 色度方差，替代原来单一 11.8 的亮度阈值以兼顾失焦帧召回）
+        let st = stats(of: crop)
+        if isBlankSlot(st) { return nil }
         let f = feature(of: crop)
         var best: Match?
         var second: Float = -2
@@ -517,7 +531,7 @@ enum HeroAvatarMatcher {
             var locs: [Loc] = []
 
             func eval(_ cx: Double, _ cy: Double, _ r: Double) -> Match? {
-                guard let crop = img.cropAvatar(cx: cx, cy: cy, r: r, ratio: 0.88) else { return nil }
+                guard let crop = img.cropAvatar(cx: cx, cy: cy, r: r, ratio: 0.84) else { return nil }
                 return match(crop)
             }
 

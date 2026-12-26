@@ -22,7 +22,9 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from avatar_match import AvatarMatcher, analyze, detect_circles, imread_u8  # noqa: E402
+from avatar_match import (  # noqa: E402
+    AvatarMatcher, _crop_stats, _is_blank_slot, analyze, detect_circles, imread_u8,
+)
 from camera_sim import camera_transform, photometric  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -91,11 +93,18 @@ def build_real_cases(matcher: AvatarMatcher, index: dict, out_img: Path) -> list
         if is_canon:
             pts = [dict(p) for p in canon[key.rsplit(".", 1)[0]]]
         else:
-            dets = analyze(img, matcher)
-            dets.sort(key=lambda c: (0 if c["y"] < h * 0.5 else 1, c["x"]))
+            # 非规范真值文件：用圆检测结果对齐「人工判定的英雄名行」，只借圆心坐标，名字仍来自人工标注。
+            # 不直接用 analyze() 的过滤结果：匹配阈值会把边缘/模糊头像（如 3v3 的刘备）滤掉导致数量对不上；
+            # 改为 detect_circles 原始圆 − 空禁用位（低亮度/低色度方差的占位图标）。
+            cands = []
+            for c in detect_circles(img):
+                luma_std, a_std, b_std, _ = _crop_stats(img, c["x"], c["y"], c["r"], 0.80)
+                if not _is_blank_slot(luma_std, a_std, b_std, 20.0):
+                    cands.append(c)
+            dets = sorted(cands, key=lambda c: (0 if c["y"] < h * 0.5 else 1, c["x"]))
             need = sum(len(r) for r in rows)
             if len(dets) != need:
-                raise RuntimeError(f"{key}: 检测到 {len(dets)} 个圆，真值 {need} 个，无法自动对齐坐标")
+                raise RuntimeError(f"{key}: 检测到 {len(dets)} 个有效圆，真值 {need} 个，无法自动对齐坐标")
             pts, k = [], 0
             for row in rows:
                 for name in row:
