@@ -52,7 +52,7 @@ struct ScanView: View {
     @StateObject private var scanner = CameraScanner()
     @State private var regions = ScanRegions.load()
     @State private var lastResult = ScanResult()
-    @State private var status = "准备扫描"
+    @State private var status = "点击下方「开始自动扫描」并允许使用相机；识别结果会自动回填到主界面。"
     @State private var showCalibration = false
     @State private var showPhotoPicker = false
     @Environment(\.presentationMode) private var presentationMode
@@ -66,7 +66,7 @@ struct ScanView: View {
                     instructionText
                     previewArea
                     controlBar
-                    Text(status).font(.caption).foregroundColor(.secondary)
+                    statusBanner
                     if showCalibration {
                         calibrationPanel
                     }
@@ -86,9 +86,30 @@ struct ScanView: View {
     }
 
     private var instructionText: some View {
-        Text("将 iPad 摄像头对准另一台设备的 BP 界面，自动识别禁用与双方已选英雄。只识别并给出推荐，不操作游戏。")
-            .font(.caption)
-            .foregroundColor(.secondary)
+        VStack(alignment: .leading, spacing: 6) {
+            Text("操作步骤").font(.subheadline).fontWeight(.semibold)
+            Text("① 把 iPad 对准另一台设备的 BP 界面 → ② 点「开始自动扫描」或「从相册识别一张」 → ③ 若红/蓝/橙框没对齐，点「校准区域」调整 → ④ 识别结果自动回填，点右上角「应用结果」返回。")
+                .font(.caption).foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("红框 = 禁用区 · 蓝框 = 己方已选 · 橙框 = 敌方已选。仅本机 OCR 识别，不操作游戏。")
+                .font(.caption2).foregroundColor(.accentColor)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(10)
+        .background(Color(UIColor.secondarySystemBackground))
+        .cornerRadius(8)
+    }
+
+    private var statusBanner: some View {
+        HStack(alignment: .top, spacing: 6) {
+            Image(systemName: "dot.radiowaves.left.and.right").foregroundColor(.accentColor)
+            Text(status).font(.caption).foregroundColor(.primary)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer()
+        }
+        .padding(10)
+        .background(Color.accentColor.opacity(0.10))
+        .cornerRadius(8)
     }
 
     private var previewArea: some View {
@@ -107,18 +128,17 @@ struct ScanView: View {
     }
 
     private var controlBar: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 8) {
             Button(scanner.isRunning ? "暂停扫描" : "开始自动扫描") {
                 if scanner.isRunning { scanner.stop() } else { scanner.start() }
             }
-            .buttonStyle(BorderedButtonStyle())
+            .buttonStyle(BorderedProminentButtonStyle())
 
-            Button("从相册识别一张") { showPhotoPicker = true }
+            Button("相册截图识别") { showPhotoPicker = true }
                 .buttonStyle(BorderedButtonStyle())
 
-            Spacer()
-            Button("校准区域") { showCalibration.toggle() }
-                .buttonStyle(PlainButtonStyle())
+            Button(showCalibration ? "收起校准" : "校准区域") { showCalibration.toggle() }
+                .buttonStyle(BorderedButtonStyle())
         }
     }
 
@@ -136,9 +156,15 @@ struct ScanView: View {
 
     private var resultSummary: some View {
         VStack(alignment: .leading, spacing: 6) {
+            Text("本次识别结果（实时回填主界面）").font(.subheadline).fontWeight(.medium)
             resultLine("禁用", lastResult.banned, color: .red)
             resultLine("己方", lastResult.ally, color: .blue)
             resultLine("敌方", lastResult.enemy, color: .orange)
+            if lastResult.isEmpty {
+                Text("尚未识别到英雄：可先点「开始自动扫描」，或「校准区域」让三个框对准 BP 面板，也可改为主界面手动点选英雄。")
+                    .font(.caption2).foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(10)
         .background(Color(UIColor.secondarySystemBackground))
@@ -183,7 +209,9 @@ struct ScanView: View {
 
     private var calibrationPanel: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("区域校准（按当前 BP 界面调整，保存到本机）").font(.subheadline).fontWeight(.medium)
+            Text("区域校准：拖动 x/y/w/h 滑块，让红/蓝/橙框分别贴合禁用栏、己方列表、敌方列表；设置自动保存到本机。")
+                .font(.caption).foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             regionSliders("禁用区", color: .red, binding: $regions.banned)
             regionSliders("己方区", color: .blue, binding: $regions.ally)
             regionSliders("敌方区", color: .orange, binding: $regions.enemy)
