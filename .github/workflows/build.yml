@@ -16,11 +16,6 @@ jobs:
       - name: Sync hero catalog into app resources
         run: cp data/heroes.json app/HonorDraft/Resources/heroes.json
 
-      - name: Sync hero avatars into app resources
-        run: |
-          mkdir -p app/HonorDraft/Resources/avatars
-          cp assets/avatars/*.jpg app/HonorDraft/Resources/avatars/
-
       - name: Install XcodeGen and ldid
         run: brew install xcodegen ldid
 
