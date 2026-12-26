@@ -69,9 +69,6 @@ enum VisionRecognizer {
         request.usesLanguageCorrection = false
         request.customWords = catalog.heroes.map { $0.name }
         request.minimumTextHeight = 0.015
-        if #available(iOS 15.0, *) {
-            request.usesCpuOnly = true
-        }
 
         let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
         DispatchQueue.global(qos: .userInitiated).async {

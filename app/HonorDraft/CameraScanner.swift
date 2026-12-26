@@ -1,11 +1,12 @@
 import AVFoundation
+import Combine
 import CoreImage
 import CoreMedia
 import UIKit
 
 /// 摄像头自动取帧 + Vision 识别调度 + 连续帧去抖
 /// 仅采集图像并输出识别文本，不向任何设备发送控制指令
-final class CameraScanner: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
+final class CameraScanner: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBufferDelegate {
 
     let session = AVCaptureSession()
     private let videoOutput = AVCaptureVideoDataOutput()
@@ -20,7 +21,7 @@ final class CameraScanner: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
     var catalog: HeroCatalog = .shared
     var onResult: ((ScanResult) -> Void)?
     var onStatus: ((String) -> Void)?
-    private(set) var isRunning = false
+    @Published private(set) var isRunning = false
 
     init(interval: TimeInterval = 1.6) {
         self.interval = interval

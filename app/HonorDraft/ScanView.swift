@@ -63,81 +63,96 @@ struct ScanView: View {
         NavigationView {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("将 iPad 摄像头对准另一台设备的 BP 界面，自动识别禁用与双方已选英雄。只识别并给出推荐，不操作游戏。")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-
-                    GeometryReader { geo in
-                        ZStack(alignment: .topLeading) {
-                            PreviewContainer(session: scanner.session)
-                                .frame(width: geo.size.width, height: geo.size.height)
-
-                            regionOverlay(rect: regions.banned, in: geo.size, color: .red, title: "禁用")
-                            regionOverlay(rect: regions.ally, in: geo.size, color: .blue, title: "己方")
-                            regionOverlay(rect: regions.enemy, in: geo.size, color: .orange, title: "敌方")
-                        }
-                    }
-                    .frame(height: 300)
-                    .background(Color.black.opacity(0.05))
-                    .cornerRadius(10)
-
-                    HStack(spacing: 10) {
-                        Button(scanner.isRunning ? "暂停扫描" : "开始自动扫描") {
-                            if scanner.isRunning { scanner.stop() }
-                            else { scanner.start() }
-                        }
-                        .buttonStyle(BorderedButtonStyle())
-
-                        Button("从相册识别一张") { showPhotoPicker = true }
-                            .buttonStyle(BorderedButtonStyle())
-
-                        Spacer()
-                        Button("校准区域") { showCalibration.toggle() }
-                            .buttonStyle(PlainButtonStyle())
-                    }
-
+                    instructionText
+                    previewArea
+                    controlBar
                     Text(status).font(.caption).foregroundColor(.secondary)
-
                     if showCalibration {
                         calibrationPanel
                     }
-
-                    VStack(alignment: .leading, spacing: 6) {
-                        resultLine("禁用", lastResult.banned, color: .red)
-                        resultLine("己方", lastResult.ally, color: .blue)
-                        resultLine("敌方", lastResult.enemy, color: .orange)
-                    }
-                    .padding(10)
-                    .background(Color(UIColor.secondarySystemBackground))
-                    .cornerRadius(8)
+                    resultSummary
                 }
                 .padding(16)
             }
             .navigationTitle("自动识别 BP")
-            .navigationBarItems(leading: Button("取消") { presentationMode.wrappedValue.dismiss() },
-                                trailing: Button("应用结果") {
-                                    onApply(lastResult)
-                                    presentationMode.wrappedValue.dismiss()
-                                }.disabled(lastResult.isEmpty))
+            .navigationBarItems(leading: cancelButton, trailing: applyButton)
         }
         .navigationViewStyle(StackNavigationViewStyle())
         .sheet(isPresented: $showPhotoPicker) {
-            PhotoPicker { image in
-                handleStillImage(image)
+            PhotoPicker { image in handleStillImage(image) }
+        }
+        .onAppear { bindScanner() }
+        .onDisappear { scanner.stop() }
+    }
+
+    private var instructionText: some View {
+        Text("将 iPad 摄像头对准另一台设备的 BP 界面，自动识别禁用与双方已选英雄。只识别并给出推荐，不操作游戏。")
+            .font(.caption)
+            .foregroundColor(.secondary)
+    }
+
+    private var previewArea: some View {
+        GeometryReader { geo in
+            ZStack(alignment: .topLeading) {
+                PreviewContainer(session: scanner.session)
+                    .frame(width: geo.size.width, height: geo.size.height)
+                regionOverlay(rect: regions.banned, in: geo.size, color: .red, title: "禁用")
+                regionOverlay(rect: regions.ally, in: geo.size, color: .blue, title: "己方")
+                regionOverlay(rect: regions.enemy, in: geo.size, color: .orange, title: "敌方")
             }
         }
-        .onAppear {
-            scanner.regions = regions
-            scanner.catalog = HeroCatalog.shared
-            scanner.onStatus = { status = $0 }
-            scanner.onResult = { result in
-                lastResult = result
-                status = "已识别：禁用 \(result.banned.count) · 己方 \(result.ally.count) · 敌方 \(result.enemy.count)"
-                onApply(result)
+        .frame(height: 300)
+        .background(Color.black.opacity(0.05))
+        .cornerRadius(10)
+    }
+
+    private var controlBar: some View {
+        HStack(spacing: 10) {
+            Button(scanner.isRunning ? "暂停扫描" : "开始自动扫描") {
+                if scanner.isRunning { scanner.stop() } else { scanner.start() }
             }
+            .buttonStyle(BorderedButtonStyle())
+
+            Button("从相册识别一张") { showPhotoPicker = true }
+                .buttonStyle(BorderedButtonStyle())
+
+            Spacer()
+            Button("校准区域") { showCalibration.toggle() }
+                .buttonStyle(PlainButtonStyle())
         }
-        .onDisappear {
-            scanner.stop()
+    }
+
+    private var cancelButton: some View {
+        Button("取消") { presentationMode.wrappedValue.dismiss() }
+    }
+
+    private var applyButton: some View {
+        Button("应用结果") {
+            onApply(lastResult)
+            presentationMode.wrappedValue.dismiss()
+        }
+        .disabled(lastResult.isEmpty)
+    }
+
+    private var resultSummary: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            resultLine("禁用", lastResult.banned, color: .red)
+            resultLine("己方", lastResult.ally, color: .blue)
+            resultLine("敌方", lastResult.enemy, color: .orange)
+        }
+        .padding(10)
+        .background(Color(UIColor.secondarySystemBackground))
+        .cornerRadius(8)
+    }
+
+    private func bindScanner() {
+        scanner.regions = regions
+        scanner.catalog = HeroCatalog.shared
+        scanner.onStatus = { status = $0 }
+        scanner.onResult = { result in
+            lastResult = result
+            status = "已识别：禁用 \(result.banned.count) · 己方 \(result.ally.count) · 敌方 \(result.enemy.count)"
+            onApply(result)
         }
     }
 

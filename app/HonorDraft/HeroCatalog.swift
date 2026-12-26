@@ -1,6 +1,7 @@
+import Combine
 import Foundation
 
-final class HeroCatalog {
+final class HeroCatalog: ObservableObject {
     static let shared = HeroCatalog()
 
     let heroes: [Hero]
