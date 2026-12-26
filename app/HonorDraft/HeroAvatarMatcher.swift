@@ -293,7 +293,8 @@ enum HeroAvatarMatcher {
     }
 
     private static func match(_ crop: RGBAImage) -> Match? {
-        if lumaStd(of: crop) < 30 { return nil }
+        // Lab L 为 0..100 量纲：真值头像范围 12.95..27.57，空禁用位/文字区 < 10.1
+        if lumaStd(of: crop) < 11.8 { return nil }
         let f = feature(of: crop)
         var best: Match?
         var second: Float = -2
@@ -306,7 +307,8 @@ enum HeroAvatarMatcher {
                 second = s
             }
         }
-        guard let m = best, m.score >= 0.55, m.score - second >= 0.08 else { return nil }
+        // Lab L 采用 0..100 量纲（与 Python OpenCV 0..255 不同），故 margin 阈值相应收紧到 0.02
+        guard let m = best, m.score >= 0.55, m.score - second >= 0.02 else { return nil }
         return Match(id: m.id, name: m.name, score: m.score, margin: m.score - second)
     }
 
@@ -531,7 +533,7 @@ enum HeroAvatarMatcher {
                 }
                 guard let m = best else { continue }
                 if let idx = locs.firstIndex(where: {
-                    (c.x - $0.x) * (c.x - $0.x) + (c.y - $0.y) * (c.y - $0.y) <= 11 * 11
+                    (c.x - $0.x) * (c.x - $0.x) + (c.y - $0.y) * (c.y - $0.y) <= 24 * 24
                 }) {
                     if m.score > locs[idx].best.score {
                         locs[idx].best = m
