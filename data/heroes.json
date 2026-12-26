@@ -1,2119 +1,3859 @@
 {
- "schemaVersion": 1,
- "season": "S45 演示种子库（v0.1）",
- "notice": "胜负率/禁选率与梯度为演示数据，正式使用前请按当前赛季王者营地或官网公告校准；可通过更新本文件扩充至全英雄，无需改代码。",
- "lanes": [
-  "对抗路",
-  "打野",
-  "中路",
-  "发育路",
-  "游走"
- ],
- "tags": {
-  "frontline": "前排承伤",
-  "hardControl": "硬控",
-  "aoeControl": "群控",
-  "protect": "保护队友",
-  "vision": "视野/探草",
-  "trueDamage": "真实伤害",
-  "magicDamage": "法术输出",
-  "physicalDamage": "物理输出",
-  "burst": "爆发",
-  "poke": "消耗",
-  "execute": "收割",
-  "heal": "回复",
-  "mobility": "位移",
-  "dive": "突进切后",
-  "splitPush": "带线",
-  "antiHeal": "反制回复",
-  "antiDive": "反制突进",
-  "antiStealth": "反制隐身",
-  "shield": "护盾",
-  "engage": "开团"
- },
- "heroes": [
-  {
-   "id": "yunying",
-   "name": "云缨",
-   "lanes": [
+  "schemaVersion": 1,
+  "season": "S45 扩展库（v0.2 · 134 位英雄。强度/胜率/禁选率为演示值，可替换）",
+  "notice": "英雄档案覆盖官网 134 位（含元流之子 5 形态）；胜负率/禁选率/梯度/协同克制均为演示数据，正式使用前请按当前赛季王者营地或官网公告校准；更新本文件即可生效，无需改代码。",
+  "lanes": [
+    "对抗路",
     "打野",
-    "对抗路"
-   ],
-   "role": "战士",
-   "tier": 0,
-   "winRate": 53.3,
-   "banRate": 27.7,
-   "difficulty": 2,
-   "tags": [
-    "mobility",
-    "heal",
-    "hardControl",
-    "dive",
-    "physicalDamage",
-    "antiDive"
-   ],
-   "counters": [
-    "sunwukong",
-    "hanxin",
-    "jing"
-   ],
-   "synergies": [
-    "daqiao",
-    "zhangfei",
-    "zhenji"
-   ]
-  },
-  {
-   "id": "machao",
-   "name": "马超",
-   "lanes": [
-    "对抗路",
-    "打野"
-   ],
-   "role": "战士",
-   "tier": 0,
-   "winRate": 51.9,
-   "banRate": 24.0,
-   "difficulty": 5,
-   "tags": [
-    "mobility",
-    "burst",
-    "splitPush",
-    "physicalDamage",
-    "dive"
-   ],
-   "counters": [
-    "baiqi",
-    "lianpo",
-    "xiangyu"
-   ],
-   "synergies": [
-    "daqiao",
-    "yao",
-    "sunbin"
-   ]
-  },
-  {
-   "id": "guanyu",
-   "name": "关羽",
-   "lanes": [
-    "对抗路"
-   ],
-   "role": "战士",
-   "tier": 0,
-   "winRate": 51.7,
-   "banRate": 18.5,
-   "difficulty": 4,
-   "tags": [
-    "mobility",
-    "hardControl",
-    "aoeControl",
-    "engage",
-    "splitPush"
-   ],
-   "counters": [
-    "zhugeliang",
-    "huangzhong",
-    "houyi"
-   ],
-   "synergies": [
-    "gaojianli",
-    "zhenji",
-    "sunbin"
-   ]
-  },
-  {
-   "id": "jing",
-   "name": "镜",
-   "lanes": [
-    "打野"
-   ],
-   "role": "刺客",
-   "tier": 0,
-   "winRate": 52.4,
-   "banRate": 31.0,
-   "difficulty": 5,
-   "tags": [
-    "mobility",
-    "burst",
-    "dive",
-    "execute",
-    "physicalDamage"
-   ],
-   "counters": [
-    "zhenji",
-    "houyi",
-    "luban"
-   ],
-   "synergies": [
-    "yao",
-    "daqiao",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "peiqinhu",
-   "name": "裴擒虎",
-   "lanes": [
-    "打野"
-   ],
-   "role": "刺客",
-   "tier": 0,
-   "winRate": 52.1,
-   "banRate": 29.0,
-   "difficulty": 4,
-   "tags": [
-    "mobility",
-    "burst",
-    "dive",
-    "physicalDamage",
-    "execute"
-   ],
-   "counters": [
-    "hanxin",
-    "aguduo",
-    "zhaoyun"
-   ],
-   "synergies": [
-    "sulie",
-    "zhangfei",
-    "shenmengxi"
-   ]
-  },
-  {
-   "id": "nvwa",
-   "name": "女娲",
-   "lanes": [
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 0,
-   "winRate": 52.0,
-   "banRate": 11.7,
-   "difficulty": 2,
-   "tags": [
-    "magicDamage",
-    "poke",
-    "vision",
-    "hardControl",
-    "antiDive"
-   ],
-   "counters": [
-    "daji",
-    "anqila",
-    "zhaojun"
-   ],
-   "synergies": [
-    "yunying",
-    "machao",
-    "gongsunli"
-   ]
-  },
-  {
-   "id": "shenmengxi",
-   "name": "沈梦溪",
-   "lanes": [
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 0,
-   "winRate": 52.6,
-   "banRate": 22.0,
-   "difficulty": 3,
-   "tags": [
-    "magicDamage",
-    "poke",
-    "mobility",
-    "aoeControl"
-   ],
-   "counters": [
-    "zhenji",
-    "daji",
-    "zhouyu"
-   ],
-   "synergies": [
-    "peiqinhu",
-    "gongsunli",
-    "yunzhongjun"
-   ]
-  },
-  {
-   "id": "haiyue",
-   "name": "海月",
-   "lanes": [
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 0,
-   "winRate": 53.0,
-   "banRate": 35.0,
-   "difficulty": 3,
-   "tags": [
-    "magicDamage",
-    "hardControl",
-    "burst",
-    "antiDive"
-   ],
-   "counters": [
-    "zhenji",
-    "zhangliang",
-    "ganjiang"
-   ],
-   "synergies": [
-    "yunying",
-    "machao",
-    "aoyin"
-   ]
-  },
-  {
-   "id": "change",
-   "name": "嫦娥",
-   "lanes": [
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 0,
-   "winRate": 53.3,
-   "banRate": 16.0,
-   "difficulty": 3,
-   "tags": [
-    "magicDamage",
-    "poke",
-    "shield",
-    "mobility"
-   ],
-   "counters": [
-    "anqila",
-    "daji",
-    "huangzhong"
-   ],
-   "synergies": [
-    "dunshan",
-    "zhangfei",
-    "yunying"
-   ]
-  },
-  {
-   "id": "xishi",
-   "name": "西施",
-   "lanes": [
     "中路",
-    "游走"
-   ],
-   "role": "法师",
-   "tier": 0,
-   "winRate": 52.1,
-   "banRate": 16.2,
-   "difficulty": 3,
-   "tags": [
-    "magicDamage",
-    "hardControl",
-    "poke",
-    "engage"
-   ],
-   "counters": [
-    "lvbu",
-    "dianwei",
-    "chengyaojin"
-   ],
-   "synergies": [
-    "yunying",
-    "machao",
-    "aoyin"
-   ]
-  },
-  {
-   "id": "aoyin",
-   "name": "敖隐",
-   "lanes": [
-    "发育路"
-   ],
-   "role": "射手",
-   "tier": 0,
-   "winRate": 52.8,
-   "banRate": 28.0,
-   "difficulty": 3,
-   "tags": [
-    "physicalDamage",
-    "burst",
-    "mobility",
-    "shield",
-    "antiDive"
-   ],
-   "counters": [
-    "houyi",
-    "luban",
-    "sunshangxiang"
-   ],
-   "synergies": [
-    "haiyue",
-    "shaosiyuan",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "sunquan",
-   "name": "孙权",
-   "lanes": [
-    "发育路"
-   ],
-   "role": "射手",
-   "tier": 0,
-   "winRate": 51.6,
-   "banRate": 20.5,
-   "difficulty": 2,
-   "tags": [
-    "physicalDamage",
-    "poke",
-    "mobility",
-    "burst"
-   ],
-   "counters": [
-    "luban",
-    "houyi",
-    "huangzhong"
-   ],
-   "synergies": [
-    "daqiao",
-    "zhenji",
-    "dayu"
-   ]
-  },
-  {
-   "id": "direnjie",
-   "name": "狄仁杰",
-   "lanes": [
-    "发育路"
-   ],
-   "role": "射手",
-   "tier": 1,
-   "winRate": 52.6,
-   "banRate": 9.0,
-   "difficulty": 1,
-   "tags": [
-    "physicalDamage",
-    "poke",
-    "hardControl",
-    "antiStealth"
-   ],
-   "counters": [
-    "lanlingwang",
-    "luban",
-    "peiqinhu"
-   ],
-   "synergies": [
-    "zhangfei",
-    "liushan",
-    "daqiao"
-   ]
-  },
-  {
-   "id": "gongsunli",
-   "name": "公孙离",
-   "lanes": [
-    "发育路"
-   ],
-   "role": "射手",
-   "tier": 1,
-   "winRate": 51.2,
-   "banRate": 19.0,
-   "difficulty": 5,
-   "tags": [
-    "physicalDamage",
-    "mobility",
-    "poke",
-    "antiDive"
-   ],
-   "counters": [
-    "houyi",
-    "huangzhong",
-    "luban"
-   ],
-   "synergies": [
-    "nvwa",
-    "yao",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "shaosiyuan",
-   "name": "少司缘",
-   "lanes": [
-    "游走"
-   ],
-   "role": "辅助",
-   "tier": 0,
-   "winRate": 53.5,
-   "banRate": 42.0,
-   "difficulty": 3,
-   "tags": [
-    "protect",
-    "heal",
-    "hardControl",
-    "vision",
-    "engage"
-   ],
-   "counters": [
-    "lanlingwang",
-    "luban",
-    "huamulan"
-   ],
-   "synergies": [
-    "aoyin",
-    "yunying",
-    "shenmengxi"
-   ]
-  },
-  {
-   "id": "dayu",
-   "name": "大禹",
-   "lanes": [
-    "游走"
-   ],
-   "role": "辅助",
-   "tier": 0,
-   "winRate": 54.4,
-   "banRate": 38.0,
-   "difficulty": 2,
-   "tags": [
-    "frontline",
-    "hardControl",
-    "vision",
-    "protect",
-    "heal",
-    "engage"
-   ],
-   "counters": [
-    "jing",
-    "hanxin",
-    "lanlingwang"
-   ],
-   "synergies": [
-    "sunquan",
-    "shenmengxi",
-    "yunying"
-   ]
-  },
-  {
-   "id": "dunshan",
-   "name": "盾山",
-   "lanes": [
-    "游走"
-   ],
-   "role": "辅助",
-   "tier": 0,
-   "winRate": 52.9,
-   "banRate": 45.0,
-   "difficulty": 3,
-   "tags": [
-    "frontline",
-    "hardControl",
-    "antiDive",
-    "protect",
-    "shield"
-   ],
-   "counters": [
-    "zhugeliang",
-    "ganjiang",
-    "zhenji",
-    "zhaojun"
-   ],
-   "synergies": [
-    "aoyin",
-    "change",
-    "houyi"
-   ]
-  },
-  {
-   "id": "daqiao",
-   "name": "大乔",
-   "lanes": [
-    "游走",
-    "中路"
-   ],
-   "role": "辅助",
-   "tier": 0,
-   "winRate": 52.2,
-   "banRate": 33.0,
-   "difficulty": 4,
-   "tags": [
-    "protect",
-    "vision",
-    "heal",
-    "mobility"
-   ],
-   "counters": [
-    "chengyaojin",
-    "baiqi"
-   ],
-   "synergies": [
-    "machao",
-    "jing",
-    "yunying",
-    "sunquan"
-   ]
-  },
-  {
-   "id": "zhangfei",
-   "name": "张飞",
-   "lanes": [
-    "游走"
-   ],
-   "role": "辅助",
-   "tier": 1,
-   "winRate": 52.0,
-   "banRate": 16.0,
-   "difficulty": 1,
-   "tags": [
-    "frontline",
-    "shield",
-    "hardControl",
-    "protect",
-    "engage"
-   ],
-   "counters": [
-    "jing",
-    "sunwukong",
-    "luban"
-   ],
-   "synergies": [
-    "yunying",
-    "aoyin",
-    "gongsunli"
-   ]
-  },
-  {
-   "id": "sulie",
-   "name": "苏烈",
-   "lanes": [
-    "游走",
-    "对抗路"
-   ],
-   "role": "辅助",
-   "tier": 1,
-   "winRate": 51.8,
-   "banRate": 11.0,
-   "difficulty": 2,
-   "tags": [
-    "frontline",
-    "hardControl",
-    "aoeControl",
-    "engage",
-    "shield"
-   ],
-   "counters": [
-    "lanlingwang",
-    "huamulan"
-   ],
-   "synergies": [
-    "direnjie",
-    "shenmengxi",
-    "yunying"
-   ]
-  },
-  {
-   "id": "taiyi",
-   "name": "太乙真人",
-   "lanes": [
-    "游走"
-   ],
-   "role": "辅助",
-   "tier": 1,
-   "winRate": 51.5,
-   "banRate": 13.0,
-   "difficulty": 3,
-   "tags": [
-    "protect",
-    "hardControl",
-    "engage",
-    "heal"
-   ],
-   "counters": [
-    "luban",
-    "lanlingwang"
-   ],
-   "synergies": [
-    "sunshangxiang",
-    "houyi",
-    "gongsunli"
-   ]
-  },
-  {
-   "id": "mozi",
-   "name": "墨子",
-   "lanes": [
-    "游走",
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 1,
-   "winRate": 52.3,
-   "banRate": 14.0,
-   "difficulty": 2,
-   "tags": [
-    "frontline",
-    "shield",
-    "poke",
-    "aoeControl",
-    "magicDamage"
-   ],
-   "counters": [
-    "houyi",
-    "luban",
-    "lianpo"
-   ],
-   "synergies": [
-    "zhenji",
-    "aoyin",
-    "yunying"
-   ]
-  },
-  {
-   "id": "sangqi",
-   "name": "桑启",
-   "lanes": [
-    "游走"
-   ],
-   "role": "辅助",
-   "tier": 1,
-   "winRate": 52.5,
-   "banRate": 9.5,
-   "difficulty": 2,
-   "tags": [
-    "heal",
-    "protect",
-    "vision",
-    "mobility"
-   ],
-   "counters": [
-    "zhugeliang",
-    "daji"
-   ],
-   "synergies": [
-    "aoyin",
-    "gongsunli",
-    "yunying"
-   ]
-  },
-  {
-   "id": "baiqi",
-   "name": "白起",
-   "lanes": [
-    "对抗路"
-   ],
-   "role": "坦克",
-   "tier": 1,
-   "winRate": 53.9,
-   "banRate": 7.0,
-   "difficulty": 1,
-   "tags": [
-    "frontline",
-    "aoeControl",
-    "engage",
-    "heal",
-    "antiDive"
-   ],
-   "counters": [
-    "machao",
-    "liubang",
-    "xiahoudun"
-   ],
-   "synergies": [
-    "zhenji",
-    "direnjie",
-    "shenmengxi"
-   ]
-  },
-  {
-   "id": "minyue",
-   "name": "芈月",
-   "lanes": [
-    "对抗路"
-   ],
-   "role": "法师",
-   "tier": 0,
-   "winRate": 52.7,
-   "banRate": 18.0,
-   "difficulty": 2,
-   "tags": [
-    "trueDamage",
-    "heal",
-    "splitPush",
-    "antiHeal",
-    "poke"
-   ],
-   "counters": [
-    "baiqi",
-    "lianpo",
-    "xiangyu",
-    "chengyaojin"
-   ],
-   "synergies": [
-    "daqiao",
-    "dayu"
-   ]
-  },
-  {
-   "id": "laofuzi",
-   "name": "老夫子",
-   "lanes": [
-    "对抗路"
-   ],
-   "role": "战士",
-   "tier": 1,
-   "winRate": 51.8,
-   "banRate": 12.0,
-   "difficulty": 3,
-   "tags": [
-    "hardControl",
-    "trueDamage",
-    "splitPush",
-    "antiDive"
-   ],
-   "counters": [
-    "gongsunli",
-    "aoyin",
-    "sunshangxiang"
-   ],
-   "synergies": [
-    "zhangfei",
-    "xishi",
-    "yunying"
-   ]
-  },
-  {
-   "id": "kuangtie",
-   "name": "狂铁",
-   "lanes": [
-    "对抗路"
-   ],
-   "role": "战士",
-   "tier": 1,
-   "winRate": 51.6,
-   "banRate": 6.0,
-   "difficulty": 1,
-   "tags": [
-    "frontline",
-    "heal",
-    "hardControl",
-    "physicalDamage"
-   ],
-   "counters": [
-    "sunwukong",
-    "luban",
-    "chicha"
-   ],
-   "synergies": [
-    "zhangfei",
-    "zhenji",
-    "direnjie"
-   ]
-  },
-  {
-   "id": "mengtian",
-   "name": "蒙恬",
-   "lanes": [
-    "对抗路"
-   ],
-   "role": "坦克",
-   "tier": 1,
-   "winRate": 51.5,
-   "banRate": 8.0,
-   "difficulty": 2,
-   "tags": [
-    "frontline",
-    "shield",
-    "hardControl",
-    "antiDive",
-    "physicalDamage"
-   ],
-   "counters": [
-    "machao",
-    "guanyu",
-    "liubang"
-   ],
-   "synergies": [
-    "zhenji",
-    "direnjie",
-    "houyi"
-   ]
-  },
-  {
-   "id": "xialuote",
-   "name": "夏洛特",
-   "lanes": [
-    "对抗路"
-   ],
-   "role": "战士",
-   "tier": 1,
-   "winRate": 51.4,
-   "banRate": 10.0,
-   "difficulty": 4,
-   "tags": [
-    "mobility",
-    "heal",
-    "antiHeal",
-    "physicalDamage",
-    "execute"
-   ],
-   "counters": [
-    "baiqi",
-    "chengyaojin",
-    "minyue"
-   ],
-   "synergies": [
-    "daqiao",
-    "dunshan"
-   ]
-  },
-  {
-   "id": "sikongzhen",
-   "name": "司空震",
-   "lanes": [
-    "对抗路",
-    "打野"
-   ],
-   "role": "战士",
-   "tier": 1,
-   "winRate": 51.9,
-   "banRate": 14.0,
-   "difficulty": 3,
-   "tags": [
-    "trueDamage",
-    "mobility",
-    "burst",
-    "physicalDamage"
-   ],
-   "counters": [
-    "baiqi",
-    "lianpo",
-    "xiangyu"
-   ],
-   "synergies": [
-    "daqiao",
-    "taiyi",
-    "zhenji"
-   ]
-  },
-  {
-   "id": "caocao",
-   "name": "曹操",
-   "lanes": [
-    "对抗路",
-    "打野"
-   ],
-   "role": "战士",
-   "tier": 1,
-   "winRate": 51.7,
-   "banRate": 11.0,
-   "difficulty": 2,
-   "tags": [
-    "heal",
-    "mobility",
-    "dive",
-    "physicalDamage",
-    "antiDive"
-   ],
-   "counters": [
-    "zhugeliang",
-    "houyi",
-    "luban"
-   ],
-   "synergies": [
-    "daqiao",
-    "mozi",
-    "zhenji"
-   ]
-  },
-  {
-   "id": "nezha",
-   "name": "哪吒",
-   "lanes": [
-    "对抗路",
-    "打野"
-   ],
-   "role": "战士",
-   "tier": 1,
-   "winRate": 51.3,
-   "banRate": 7.5,
-   "difficulty": 2,
-   "tags": [
-    "mobility",
-    "dive",
-    "antiHeal",
-    "frontline",
-    "splitPush"
-   ],
-   "counters": [
-    "minyue",
-    "baiqi",
-    "chengyaojin"
-   ],
-   "synergies": [
-    "daqiao",
-    "shenmengxi",
-    "direnjie"
-   ]
-  },
-  {
-   "id": "chicha",
-   "name": "蚩奼",
-   "lanes": [
-    "对抗路",
     "发育路",
-    "打野"
-   ],
-   "role": "战士",
-   "tier": 0,
-   "winRate": 52.5,
-   "banRate": 36.0,
-   "difficulty": 2,
-   "tags": [
-    "burst",
-    "mobility",
-    "physicalDamage",
-    "dive",
-    "execute"
-   ],
-   "counters": [
-    "houyi",
-    "luban",
-    "daji"
-   ],
-   "synergies": [
-    "daqiao",
-    "shaosiyuan",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "yuange",
-   "name": "元歌",
-   "lanes": [
-    "对抗路"
-   ],
-   "role": "刺客",
-   "tier": 0,
-   "winRate": 51.8,
-   "banRate": 25.0,
-   "difficulty": 5,
-   "tags": [
-    "burst",
-    "vision",
-    "hardControl",
-    "dive",
-    "execute"
-   ],
-   "counters": [
-    "baiqi",
-    "huangzhong",
-    "luban"
-   ],
-   "synergies": [
-    "yunying",
-    "daqiao"
-   ]
-  },
-  {
-   "id": "gongben",
-   "name": "宫本武藏",
-   "lanes": [
-    "打野"
-   ],
-   "role": "战士",
-   "tier": 1,
-   "winRate": 52.0,
-   "banRate": 19.0,
-   "difficulty": 2,
-   "tags": [
-    "hardControl",
-    "antiHeal",
-    "dive",
-    "physicalDamage",
-    "antiDive"
-   ],
-   "counters": [
-    "minyue",
-    "chengyaojin",
-    "xialuote",
-    "yunying"
-   ],
-   "synergies": [
-    "zhenji",
-    "direnjie",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "hanxin",
-   "name": "韩信",
-   "lanes": [
-    "打野"
-   ],
-   "role": "刺客",
-   "tier": 1,
-   "winRate": 50.9,
-   "banRate": 10.0,
-   "difficulty": 4,
-   "tags": [
-    "mobility",
-    "splitPush",
-    "dive",
-    "execute",
-    "physicalDamage"
-   ],
-   "counters": [
-    "zhenji",
-    "houyi",
-    "ganjiang"
-   ],
-   "synergies": [
-    "yao",
-    "daqiao",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "zhaoyun",
-   "name": "赵云",
-   "lanes": [
-    "打野"
-   ],
-   "role": "战士",
-   "tier": 1,
-   "winRate": 51.1,
-   "banRate": 5.0,
-   "difficulty": 1,
-   "tags": [
-    "mobility",
-    "hardControl",
-    "dive",
-    "physicalDamage",
-    "shield"
-   ],
-   "counters": [
-    "daji",
-    "luban",
-    "houyi"
-   ],
-   "synergies": [
-    "zhenji",
-    "direnjie",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "zhugeliang",
-   "name": "诸葛亮",
-   "lanes": [
-    "打野",
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 1,
-   "winRate": 51.8,
-   "banRate": 12.0,
-   "difficulty": 3,
-   "tags": [
-    "magicDamage",
-    "burst",
-    "execute",
-    "mobility"
-   ],
-   "counters": [
-    "houyi",
-    "luban",
-    "direnjie"
-   ],
-   "synergies": [
-    "dunshan",
-    "baiqi",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "zhenji",
-   "name": "甄姬",
-   "lanes": [
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 1,
-   "winRate": 52.2,
-   "banRate": 15.0,
-   "difficulty": 1,
-   "tags": [
-    "magicDamage",
-    "aoeControl",
-    "hardControl",
-    "poke"
-   ],
-   "counters": [
-    "lianpo",
-    "baiqi",
-    "chengyaojin"
-   ],
-   "synergies": [
-    "yunying",
-    "baiqi",
-    "sulie",
-    "machao"
-   ]
-  },
-  {
-   "id": "xiaoqiao",
-   "name": "小乔",
-   "lanes": [
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 1,
-   "winRate": 51.2,
-   "banRate": 7.0,
-   "difficulty": 1,
-   "tags": [
-    "magicDamage",
-    "burst",
-    "mobility",
-    "poke"
-   ],
-   "counters": [
-    "daji",
-    "anqila",
-    "houyi"
-   ],
-   "synergies": [
-    "yunying",
-    "hanxin",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "zhaojun",
-   "name": "王昭君",
-   "lanes": [
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 1,
-   "winRate": 51.5,
-   "banRate": 8.0,
-   "difficulty": 2,
-   "tags": [
-    "magicDamage",
-    "aoeControl",
-    "hardControl",
-    "vision"
-   ],
-   "counters": [
-    "lanlingwang",
-    "huamulan",
-    "machao"
-   ],
-   "synergies": [
-    "baiqi",
-    "sulie",
-    "yunying"
-   ]
-  },
-  {
-   "id": "daji",
-   "name": "妲己",
-   "lanes": [
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 2,
-   "winRate": 50.8,
-   "banRate": 2.0,
-   "difficulty": 1,
-   "tags": [
-    "magicDamage",
-    "burst",
-    "hardControl"
-   ],
-   "counters": [
-    "houyi",
-    "luban",
-    "direnjie"
-   ],
-   "synergies": [
-    "hanxin",
-    "sunwukong",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "anqila",
-   "name": "安琪拉",
-   "lanes": [
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 2,
-   "winRate": 50.6,
-   "banRate": 2.5,
-   "difficulty": 1,
-   "tags": [
-    "magicDamage",
-    "burst",
-    "hardControl"
-   ],
-   "counters": [
-    "luban",
-    "houyi",
-    "gongsunli"
-   ],
-   "synergies": [
-    "baiqi",
-    "sulie",
-    "yunying"
-   ]
-  },
-  {
-   "id": "huoyingwu",
-   "name": "不知火舞",
-   "lanes": [
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 1,
-   "winRate": 51.4,
-   "banRate": 13.0,
-   "difficulty": 4,
-   "tags": [
-    "magicDamage",
-    "burst",
-    "mobility",
-    "hardControl",
-    "dive"
-   ],
-   "counters": [
-    "zhenji",
-    "daji",
-    "houyi"
-   ],
-   "synergies": [
-    "peiqinhu",
-    "yunying",
-    "daqiao"
-   ]
-  },
-  {
-   "id": "yangyuhuan",
-   "name": "杨玉环",
-   "lanes": [
-    "中路",
     "游走"
-   ],
-   "role": "法师",
-   "tier": 1,
-   "winRate": 51.6,
-   "banRate": 9.0,
-   "difficulty": 3,
-   "tags": [
-    "magicDamage",
-    "heal",
-    "protect",
-    "poke"
-   ],
-   "counters": [
-    "daji",
-    "anqila"
-   ],
-   "synergies": [
-    "yunying",
-    "machao",
-    "aoyin"
-   ]
+  ],
+  "tags": {
+    "frontline": "前排承伤",
+    "hardControl": "硬控",
+    "aoeControl": "群控",
+    "protect": "保护队友",
+    "vision": "视野/探草",
+    "trueDamage": "真实伤害",
+    "magicDamage": "法术输出",
+    "physicalDamage": "物理输出",
+    "burst": "爆发",
+    "poke": "消耗",
+    "execute": "收割",
+    "heal": "回复",
+    "mobility": "位移",
+    "dive": "突进切后",
+    "splitPush": "带线",
+    "antiHeal": "反制回复",
+    "antiDive": "反制突进",
+    "antiStealth": "反制隐身",
+    "shield": "护盾",
+    "engage": "开团"
   },
-  {
-   "id": "houyi",
-   "name": "后羿",
-   "lanes": [
-    "发育路"
-   ],
-   "role": "射手",
-   "tier": 2,
-   "winRate": 50.4,
-   "banRate": 1.5,
-   "difficulty": 1,
-   "tags": [
-    "physicalDamage",
-    "hardControl",
-    "poke"
-   ],
-   "counters": [],
-   "synergies": [
-    "dunshan",
-    "taiyi",
-    "daji"
-   ]
-  },
-  {
-   "id": "luban",
-   "name": "鲁班七号",
-   "lanes": [
-    "发育路"
-   ],
-   "role": "射手",
-   "tier": 2,
-   "winRate": 50.2,
-   "banRate": 1.0,
-   "difficulty": 1,
-   "tags": [
-    "physicalDamage",
-    "burst",
-    "poke"
-   ],
-   "counters": [],
-   "synergies": [
-    "taiyi",
-    "liushan",
-    "donghuang"
-   ]
-  },
-  {
-   "id": "sunshangxiang",
-   "name": "孙尚香",
-   "lanes": [
-    "发育路"
-   ],
-   "role": "射手",
-   "tier": 1,
-   "winRate": 51.0,
-   "banRate": 8.0,
-   "difficulty": 3,
-   "tags": [
-    "physicalDamage",
-    "burst",
-    "mobility",
-    "poke"
-   ],
-   "counters": [
-    "houyi",
-    "huangzhong"
-   ],
-   "synergies": [
-    "taiyi",
-    "yao",
-    "daqiao"
-   ]
-  },
-  {
-   "id": "shouyue",
-   "name": "百里守约",
-   "lanes": [
-    "发育路"
-   ],
-   "role": "射手",
-   "tier": 1,
-   "winRate": 51.3,
-   "banRate": 21.0,
-   "difficulty": 4,
-   "tags": [
-    "physicalDamage",
-    "burst",
-    "vision",
-    "antiStealth",
-    "poke"
-   ],
-   "counters": [
-    "gongsunli",
-    "aoyin",
-    "sunquan"
-   ],
-   "synergies": [
-    "zhangfei",
-    "mozi",
-    "daqiao"
-   ]
-  },
-  {
-   "id": "makeluobo",
-   "name": "马可波罗",
-   "lanes": [
-    "发育路"
-   ],
-   "role": "射手",
-   "tier": 1,
-   "winRate": 50.9,
-   "banRate": 10.0,
-   "difficulty": 4,
-   "tags": [
-    "physicalDamage",
-    "trueDamage",
-    "mobility",
-    "burst"
-   ],
-   "counters": [
-    "baiqi",
-    "lianpo",
-    "chengyaojin"
-   ],
-   "synergies": [
-    "yao",
-    "daqiao",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "huamulan",
-   "name": "花木兰",
-   "lanes": [
-    "对抗路"
-   ],
-   "role": "战士",
-   "tier": 1,
-   "winRate": 51.2,
-   "banRate": 6.5,
-   "difficulty": 4,
-   "tags": [
-    "burst",
-    "mobility",
-    "hardControl",
-    "trueDamage",
-    "physicalDamage"
-   ],
-   "counters": [
-    "baiqi",
-    "lianpo",
-    "chengyaojin"
-   ],
-   "synergies": [
-    "daqiao",
-    "zhangfei",
-    "zhenji"
-   ]
-  },
-  {
-   "id": "ying",
-   "name": "影",
-   "lanes": [
-    "对抗路",
-    "打野"
-   ],
-   "role": "战士",
-   "tier": 1,
-   "winRate": 51.2,
-   "banRate": 9.0,
-   "difficulty": 3,
-   "tags": [
-    "mobility",
-    "dive",
-    "trueDamage",
-    "physicalDamage"
-   ],
-   "counters": [
-    "baiqi",
-    "minyue"
-   ],
-   "synergies": [
-    "daqiao",
-    "shaosiyuan"
-   ]
-  },
-  {
-   "id": "lanlingwang",
-   "name": "兰陵王",
-   "lanes": [
-    "打野",
-    "游走"
-   ],
-   "role": "刺客",
-   "tier": 2,
-   "winRate": 50.7,
-   "banRate": 4.0,
-   "difficulty": 2,
-   "tags": [
-    "dive",
-    "burst",
-    "vision",
-    "hardControl"
-   ],
-   "counters": [
-    "direnjie",
-    "houyi",
-    "luban"
-   ],
-   "synergies": [
-    "zhenji",
-    "dunshan"
-   ]
-  },
-  {
-   "id": "zhuangzhou",
-   "name": "庄周",
-   "lanes": [
-    "游走"
-   ],
-   "role": "辅助",
-   "tier": 1,
-   "winRate": 51.7,
-   "banRate": 8.0,
-   "difficulty": 1,
-   "tags": [
-    "protect",
-    "antiDive",
-    "shield",
-    "heal"
-   ],
-   "counters": [
-    "zhenji",
-    "zhaojun",
-    "ganjiang"
-   ],
-   "synergies": [
-    "gongsunli",
-    "aoyin",
-    "sunshangxiang"
-   ]
-  },
-  {
-   "id": "zhangliang",
-   "name": "张良",
-   "lanes": [
-    "游走",
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 1,
-   "winRate": 51.1,
-   "banRate": 12.0,
-   "difficulty": 2,
-   "tags": [
-    "hardControl",
-    "magicDamage",
-    "vision",
-    "protect"
-   ],
-   "counters": [
-    "jing",
-    "hanxin",
-    "sunwukong"
-   ],
-   "synergies": [
-    "yunying",
-    "machao",
-    "aoyin"
-   ]
-  },
-  {
-   "id": "donghuang",
-   "name": "东皇太一",
-   "lanes": [
-    "游走"
-   ],
-   "role": "坦克",
-   "tier": 1,
-   "winRate": 51.3,
-   "banRate": 15.0,
-   "difficulty": 2,
-   "tags": [
-    "frontline",
-    "hardControl",
-    "antiDive",
-    "protect"
-   ],
-   "counters": [
-    "jing",
-    "lanlingwang",
-    "luban",
-    "huamulan"
-   ],
-   "synergies": [
-    "luban",
-    "houyi",
-    "direnjie"
-   ]
-  },
-  {
-   "id": "yao",
-   "name": "瑶",
-   "lanes": [
-    "游走"
-   ],
-   "role": "辅助",
-   "tier": 1,
-   "winRate": 51.0,
-   "banRate": 17.0,
-   "difficulty": 1,
-   "tags": [
-    "protect",
-    "shield",
-    "vision",
-    "mobility"
-   ],
-   "counters": [],
-   "synergies": [
-    "jing",
-    "machao",
-    "gongsunli",
-    "sunshangxiang"
-   ]
-  },
-  {
-   "id": "liushan",
-   "name": "刘禅",
-   "lanes": [
-    "游走"
-   ],
-   "role": "辅助",
-   "tier": 1,
-   "winRate": 51.4,
-   "banRate": 6.0,
-   "difficulty": 1,
-   "tags": [
-    "shield",
-    "hardControl",
-    "protect",
-    "engage"
-   ],
-   "counters": [
-    "daji",
-    "houyi"
-   ],
-   "synergies": [
-    "luban",
-    "direnjie",
-    "aoyin"
-   ]
-  },
-  {
-   "id": "lubandashi",
-   "name": "鲁班大师",
-   "lanes": [
-    "游走"
-   ],
-   "role": "辅助",
-   "tier": 1,
-   "winRate": 51.2,
-   "banRate": 11.0,
-   "difficulty": 4,
-   "tags": [
-    "frontline",
-    "engage",
-    "hardControl",
-    "shield",
-    "protect"
-   ],
-   "counters": [
-    "houyi",
-    "luban"
-   ],
-   "synergies": [
-    "zhugeliang",
-    "sunshangxiang",
-    "zhenji"
-   ]
-  },
-  {
-   "id": "sunwukong",
-   "name": "孙悟空",
-   "lanes": [
-    "打野"
-   ],
-   "role": "刺客",
-   "tier": 1,
-   "winRate": 51.2,
-   "banRate": 8.0,
-   "difficulty": 2,
-   "tags": [
-    "mobility",
-    "burst",
-    "dive",
-    "execute",
-    "physicalDamage"
-   ],
-   "counters": [
-    "zhenji",
-    "houyi",
-    "daji"
-   ],
-   "synergies": [
-    "taiyi",
-    "yao",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "lianpo",
-   "name": "廉颇",
-   "lanes": [
-    "对抗路",
-    "游走"
-   ],
-   "role": "坦克",
-   "tier": 1,
-   "winRate": 51.0,
-   "banRate": 4.0,
-   "difficulty": 1,
-   "tags": [
-    "frontline",
-    "aoeControl",
-    "engage",
-    "shield",
-    "antiDive"
-   ],
-   "counters": [
-    "gongsunli",
-    "machao",
-    "guanyu"
-   ],
-   "synergies": [
-    "zhenji",
-    "shenmengxi",
-    "direnjie"
-   ]
-  },
-  {
-   "id": "xiangyu",
-   "name": "项羽",
-   "lanes": [
-    "对抗路"
-   ],
-   "role": "坦克",
-   "tier": 2,
-   "winRate": 50.5,
-   "banRate": 2.0,
-   "difficulty": 1,
-   "tags": [
-    "frontline",
-    "hardControl",
-    "engage",
-    "shield"
-   ],
-   "counters": [
-    "machao",
-    "guanyu",
-    "sunwukong"
-   ],
-   "synergies": [
-    "houyi",
-    "luban",
-    "direnjie"
-   ]
-  },
-  {
-   "id": "huangzhong",
-   "name": "黄忠",
-   "lanes": [
-    "发育路"
-   ],
-   "role": "射手",
-   "tier": 2,
-   "winRate": 50.1,
-   "banRate": 1.5,
-   "difficulty": 1,
-   "tags": [
-    "physicalDamage",
-    "poke",
-    "aoeControl"
-   ],
-   "counters": [],
-   "synergies": [
-    "dunshan",
-    "zhangfei",
-    "daqiao"
-   ]
-  },
-  {
-   "id": "lvbu",
-   "name": "吕布",
-   "lanes": [
-    "对抗路"
-   ],
-   "role": "战士",
-   "tier": 1,
-   "winRate": 51.4,
-   "banRate": 8.0,
-   "difficulty": 2,
-   "tags": [
-    "frontline",
-    "trueDamage",
-    "aoeControl",
-    "heal"
-   ],
-   "counters": [
-    "baiqi",
-    "lianpo",
-    "chengyaojin"
-   ],
-   "synergies": [
-    "zhenji",
-    "zhangfei",
-    "direnjie"
-   ]
-  },
-  {
-   "id": "dianwei",
-   "name": "典韦",
-   "lanes": [
-    "对抗路",
-    "打野"
-   ],
-   "role": "战士",
-   "tier": 2,
-   "winRate": 50.6,
-   "banRate": 2.0,
-   "difficulty": 1,
-   "tags": [
-    "trueDamage",
-    "heal",
-    "physicalDamage",
-    "antiDive"
-   ],
-   "counters": [
-    "xishi",
-    "zhugeliang"
-   ],
-   "synergies": [
-    "chengyaojin",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "chengyaojin",
-   "name": "程咬金",
-   "lanes": [
-    "对抗路"
-   ],
-   "role": "坦克",
-   "tier": 1,
-   "winRate": 51.3,
-   "banRate": 5.0,
-   "difficulty": 1,
-   "tags": [
-    "frontline",
-    "heal",
-    "splitPush",
-    "antiDive"
-   ],
-   "counters": [
-    "zhugeliang",
-    "daji",
-    "anqila"
-   ],
-   "synergies": [
-    "daqiao",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "liubang",
-   "name": "刘邦",
-   "lanes": [
-    "对抗路",
-    "游走"
-   ],
-   "role": "坦克",
-   "tier": 1,
-   "winRate": 51.0,
-   "banRate": 4.0,
-   "difficulty": 2,
-   "tags": [
-    "frontline",
-    "protect",
-    "shield",
-    "mobility"
-   ],
-   "counters": [
-    "guanyu",
-    "machao"
-   ],
-   "synergies": [
-    "gongsunli",
-    "houyi",
-    "sunshangxiang"
-   ]
-  },
-  {
-   "id": "xiahoudun",
-   "name": "夏侯惇",
-   "lanes": [
-    "对抗路",
-    "游走"
-   ],
-   "role": "坦克",
-   "tier": 1,
-   "winRate": 51.2,
-   "banRate": 5.0,
-   "difficulty": 1,
-   "tags": [
-    "frontline",
-    "hardControl",
-    "shield",
-    "trueDamage"
-   ],
-   "counters": [
-    "sunwukong",
-    "lanlingwang"
-   ],
-   "synergies": [
-    "houyi",
-    "direnjie",
-    "zhenji"
-   ]
-  },
-  {
-   "id": "zhouyu",
-   "name": "周瑜",
-   "lanes": [
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 2,
-   "winRate": 50.7,
-   "banRate": 3.0,
-   "difficulty": 2,
-   "tags": [
-    "magicDamage",
-    "poke",
-    "aoeControl"
-   ],
-   "counters": [
-    "zhenji",
-    "daji"
-   ],
-   "synergies": [
-    "baiqi",
-    "sulie",
-    "lianpo"
-   ]
-  },
-  {
-   "id": "ganjiang",
-   "name": "干将莫邪",
-   "lanes": [
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 2,
-   "winRate": 50.8,
-   "banRate": 4.0,
-   "difficulty": 3,
-   "tags": [
-    "magicDamage",
-    "poke",
-    "burst"
-   ],
-   "counters": [
-    "houyi",
-    "luban"
-   ],
-   "synergies": [
-    "zhuangzhou",
-    "dunshan",
-    "zhangfei"
-   ]
-  },
-  {
-   "id": "aguduo",
-   "name": "阿古朵",
-   "lanes": [
-    "打野"
-   ],
-   "role": "坦克",
-   "tier": 1,
-   "winRate": 51.0,
-   "banRate": 5.0,
-   "difficulty": 2,
-   "tags": [
-    "frontline",
-    "heal",
-    "engage",
-    "vision"
-   ],
-   "counters": [
-    "hanxin",
-    "zhaoyun"
-   ],
-   "synergies": [
-    "gongsunli",
-    "aoyin",
-    "shenmengxi"
-   ]
-  },
-  {
-   "id": "sunbin",
-   "name": "孙膑",
-   "lanes": [
-    "游走"
-   ],
-   "role": "辅助",
-   "tier": 1,
-   "winRate": 51.5,
-   "banRate": 10.0,
-   "difficulty": 2,
-   "tags": [
-    "protect",
-    "heal",
-    "mobility",
-    "vision"
-   ],
-   "counters": [
-    "baiqi",
-    "chengyaojin"
-   ],
-   "synergies": [
-    "machao",
-    "jing",
-    "yunying"
-   ]
-  },
-  {
-   "id": "gaojianli",
-   "name": "高渐离",
-   "lanes": [
-    "中路"
-   ],
-   "role": "法师",
-   "tier": 2,
-   "winRate": 50.5,
-   "banRate": 2.0,
-   "difficulty": 1,
-   "tags": [
-    "magicDamage",
-    "aoeControl",
-    "burst",
-    "antiDive"
-   ],
-   "counters": [
-    "houyi",
-    "luban"
-   ],
-   "synergies": [
-    "baiqi",
-    "lianpo",
-    "sulie"
-   ]
-  },
-  {
-   "id": "yunzhongjun",
-   "name": "云中君",
-   "lanes": [
-    "打野"
-   ],
-   "role": "刺客",
-   "tier": 1,
-   "winRate": 51.1,
-   "banRate": 6.0,
-   "difficulty": 3,
-   "tags": [
-    "mobility",
-    "dive",
-    "trueDamage",
-    "vision"
-   ],
-   "counters": [
-    "houyi",
-    "luban",
-    "zhenji"
-   ],
-   "synergies": [
-    "shaosiyuan",
-    "zhangfei"
-   ]
-  }
- ]
+  "heroes": [
+    {
+      "id": "yunying",
+      "name": "云缨",
+      "lanes": [
+        "打野",
+        "对抗路"
+      ],
+      "role": "战士",
+      "tier": 0,
+      "winRate": 53.3,
+      "banRate": 27.7,
+      "difficulty": 2,
+      "tags": [
+        "mobility",
+        "heal",
+        "hardControl",
+        "dive",
+        "physicalDamage",
+        "antiDive"
+      ],
+      "counters": [
+        "sunwukong",
+        "hanxin",
+        "jing"
+      ],
+      "synergies": [
+        "daqiao",
+        "zhangfei",
+        "zhenji"
+      ]
+    },
+    {
+      "id": "machao",
+      "name": "马超",
+      "lanes": [
+        "对抗路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 0,
+      "winRate": 51.9,
+      "banRate": 24.0,
+      "difficulty": 5,
+      "tags": [
+        "mobility",
+        "burst",
+        "splitPush",
+        "physicalDamage",
+        "dive"
+      ],
+      "counters": [
+        "baiqi",
+        "lianpo",
+        "xiangyu"
+      ],
+      "synergies": [
+        "daqiao",
+        "yao",
+        "sunbin"
+      ]
+    },
+    {
+      "id": "guanyu",
+      "name": "关羽",
+      "lanes": [
+        "对抗路"
+      ],
+      "role": "战士",
+      "tier": 0,
+      "winRate": 51.7,
+      "banRate": 18.5,
+      "difficulty": 4,
+      "tags": [
+        "mobility",
+        "hardControl",
+        "aoeControl",
+        "engage",
+        "splitPush"
+      ],
+      "counters": [
+        "zhugeliang",
+        "huangzhong",
+        "houyi"
+      ],
+      "synergies": [
+        "gaojianli",
+        "zhenji",
+        "sunbin"
+      ]
+    },
+    {
+      "id": "jing",
+      "name": "镜",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 0,
+      "winRate": 52.4,
+      "banRate": 31.0,
+      "difficulty": 5,
+      "tags": [
+        "mobility",
+        "burst",
+        "dive",
+        "execute",
+        "physicalDamage"
+      ],
+      "counters": [
+        "zhenji",
+        "houyi",
+        "luban"
+      ],
+      "synergies": [
+        "yao",
+        "daqiao",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "peiqinhu",
+      "name": "裴擒虎",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 0,
+      "winRate": 52.1,
+      "banRate": 29.0,
+      "difficulty": 4,
+      "tags": [
+        "mobility",
+        "burst",
+        "dive",
+        "physicalDamage",
+        "execute"
+      ],
+      "counters": [
+        "hanxin",
+        "aguduo",
+        "zhaoyun"
+      ],
+      "synergies": [
+        "sulie",
+        "zhangfei",
+        "shenmengxi"
+      ]
+    },
+    {
+      "id": "nvwa",
+      "name": "女娲",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 0,
+      "winRate": 52.0,
+      "banRate": 11.7,
+      "difficulty": 2,
+      "tags": [
+        "magicDamage",
+        "poke",
+        "vision",
+        "hardControl",
+        "antiDive"
+      ],
+      "counters": [
+        "daji",
+        "anqila",
+        "zhaojun"
+      ],
+      "synergies": [
+        "yunying",
+        "machao",
+        "gongsunli"
+      ]
+    },
+    {
+      "id": "shenmengxi",
+      "name": "沈梦溪",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 0,
+      "winRate": 52.6,
+      "banRate": 22.0,
+      "difficulty": 3,
+      "tags": [
+        "magicDamage",
+        "poke",
+        "mobility",
+        "aoeControl"
+      ],
+      "counters": [
+        "zhenji",
+        "daji",
+        "zhouyu"
+      ],
+      "synergies": [
+        "peiqinhu",
+        "gongsunli",
+        "yunzhongjun"
+      ]
+    },
+    {
+      "id": "haiyue",
+      "name": "海月",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 0,
+      "winRate": 53.0,
+      "banRate": 35.0,
+      "difficulty": 3,
+      "tags": [
+        "magicDamage",
+        "hardControl",
+        "burst",
+        "antiDive"
+      ],
+      "counters": [
+        "zhenji",
+        "zhangliang",
+        "ganjiang"
+      ],
+      "synergies": [
+        "yunying",
+        "machao",
+        "aoyin"
+      ]
+    },
+    {
+      "id": "change",
+      "name": "嫦娥",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 0,
+      "winRate": 53.3,
+      "banRate": 16.0,
+      "difficulty": 3,
+      "tags": [
+        "magicDamage",
+        "poke",
+        "shield",
+        "mobility"
+      ],
+      "counters": [
+        "anqila",
+        "daji",
+        "huangzhong"
+      ],
+      "synergies": [
+        "dunshan",
+        "zhangfei",
+        "yunying"
+      ]
+    },
+    {
+      "id": "xishi",
+      "name": "西施",
+      "lanes": [
+        "中路",
+        "游走"
+      ],
+      "role": "法师",
+      "tier": 0,
+      "winRate": 52.1,
+      "banRate": 16.2,
+      "difficulty": 3,
+      "tags": [
+        "magicDamage",
+        "hardControl",
+        "poke",
+        "engage"
+      ],
+      "counters": [
+        "lvbu",
+        "dianwei",
+        "chengyaojin"
+      ],
+      "synergies": [
+        "yunying",
+        "machao",
+        "aoyin"
+      ]
+    },
+    {
+      "id": "aoyin",
+      "name": "敖隐",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 0,
+      "winRate": 52.8,
+      "banRate": 28.0,
+      "difficulty": 3,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "mobility",
+        "shield",
+        "antiDive"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "sunshangxiang"
+      ],
+      "synergies": [
+        "haiyue",
+        "shaosiyuan",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "sunquan",
+      "name": "孙权",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 0,
+      "winRate": 51.6,
+      "banRate": 20.5,
+      "difficulty": 2,
+      "tags": [
+        "physicalDamage",
+        "poke",
+        "mobility",
+        "burst"
+      ],
+      "counters": [
+        "luban",
+        "houyi",
+        "huangzhong"
+      ],
+      "synergies": [
+        "daqiao",
+        "zhenji",
+        "dayu"
+      ]
+    },
+    {
+      "id": "direnjie",
+      "name": "狄仁杰",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 52.6,
+      "banRate": 9.0,
+      "difficulty": 1,
+      "tags": [
+        "physicalDamage",
+        "poke",
+        "hardControl",
+        "antiStealth"
+      ],
+      "counters": [
+        "lanlingwang",
+        "luban",
+        "peiqinhu"
+      ],
+      "synergies": [
+        "zhangfei",
+        "liushan",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "gongsunli",
+      "name": "公孙离",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 19.0,
+      "difficulty": 5,
+      "tags": [
+        "physicalDamage",
+        "mobility",
+        "poke",
+        "antiDive"
+      ],
+      "counters": [
+        "houyi",
+        "huangzhong",
+        "luban"
+      ],
+      "synergies": [
+        "nvwa",
+        "yao",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "shaosiyuan",
+      "name": "少司缘",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 0,
+      "winRate": 53.5,
+      "banRate": 42.0,
+      "difficulty": 3,
+      "tags": [
+        "protect",
+        "heal",
+        "hardControl",
+        "vision",
+        "engage"
+      ],
+      "counters": [
+        "lanlingwang",
+        "luban",
+        "huamulan"
+      ],
+      "synergies": [
+        "aoyin",
+        "yunying",
+        "shenmengxi"
+      ]
+    },
+    {
+      "id": "dayu",
+      "name": "大禹",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 0,
+      "winRate": 54.4,
+      "banRate": 38.0,
+      "difficulty": 2,
+      "tags": [
+        "frontline",
+        "hardControl",
+        "vision",
+        "protect",
+        "heal",
+        "engage"
+      ],
+      "counters": [
+        "jing",
+        "hanxin",
+        "lanlingwang"
+      ],
+      "synergies": [
+        "sunquan",
+        "shenmengxi",
+        "yunying"
+      ]
+    },
+    {
+      "id": "dunshan",
+      "name": "盾山",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 0,
+      "winRate": 52.9,
+      "banRate": 45.0,
+      "difficulty": 3,
+      "tags": [
+        "frontline",
+        "hardControl",
+        "antiDive",
+        "protect",
+        "shield"
+      ],
+      "counters": [
+        "zhugeliang",
+        "ganjiang",
+        "zhenji",
+        "zhaojun"
+      ],
+      "synergies": [
+        "aoyin",
+        "change",
+        "houyi"
+      ]
+    },
+    {
+      "id": "daqiao",
+      "name": "大乔",
+      "lanes": [
+        "游走",
+        "中路"
+      ],
+      "role": "辅助",
+      "tier": 0,
+      "winRate": 52.2,
+      "banRate": 33.0,
+      "difficulty": 4,
+      "tags": [
+        "protect",
+        "vision",
+        "heal",
+        "mobility"
+      ],
+      "counters": [
+        "chengyaojin",
+        "baiqi"
+      ],
+      "synergies": [
+        "machao",
+        "jing",
+        "yunying",
+        "sunquan"
+      ]
+    },
+    {
+      "id": "zhangfei",
+      "name": "张飞",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 52.0,
+      "banRate": 16.0,
+      "difficulty": 1,
+      "tags": [
+        "frontline",
+        "shield",
+        "hardControl",
+        "protect",
+        "engage"
+      ],
+      "counters": [
+        "jing",
+        "sunwukong",
+        "luban"
+      ],
+      "synergies": [
+        "yunying",
+        "aoyin",
+        "gongsunli"
+      ]
+    },
+    {
+      "id": "sulie",
+      "name": "苏烈",
+      "lanes": [
+        "游走",
+        "对抗路"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.8,
+      "banRate": 11.0,
+      "difficulty": 2,
+      "tags": [
+        "frontline",
+        "hardControl",
+        "aoeControl",
+        "engage",
+        "shield"
+      ],
+      "counters": [
+        "lanlingwang",
+        "huamulan"
+      ],
+      "synergies": [
+        "direnjie",
+        "shenmengxi",
+        "yunying"
+      ]
+    },
+    {
+      "id": "taiyi",
+      "name": "太乙真人",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.5,
+      "banRate": 13.0,
+      "difficulty": 3,
+      "tags": [
+        "protect",
+        "hardControl",
+        "engage",
+        "heal"
+      ],
+      "counters": [
+        "luban",
+        "lanlingwang"
+      ],
+      "synergies": [
+        "sunshangxiang",
+        "houyi",
+        "gongsunli"
+      ]
+    },
+    {
+      "id": "mozi",
+      "name": "墨子",
+      "lanes": [
+        "游走",
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 52.3,
+      "banRate": 14.0,
+      "difficulty": 2,
+      "tags": [
+        "frontline",
+        "shield",
+        "poke",
+        "aoeControl",
+        "magicDamage"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "lianpo"
+      ],
+      "synergies": [
+        "zhenji",
+        "aoyin",
+        "yunying"
+      ]
+    },
+    {
+      "id": "sangqi",
+      "name": "桑启",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 52.5,
+      "banRate": 9.5,
+      "difficulty": 2,
+      "tags": [
+        "heal",
+        "protect",
+        "vision",
+        "mobility"
+      ],
+      "counters": [
+        "zhugeliang",
+        "daji"
+      ],
+      "synergies": [
+        "aoyin",
+        "gongsunli",
+        "yunying"
+      ]
+    },
+    {
+      "id": "baiqi",
+      "name": "白起",
+      "lanes": [
+        "对抗路"
+      ],
+      "role": "坦克",
+      "tier": 1,
+      "winRate": 53.9,
+      "banRate": 7.0,
+      "difficulty": 1,
+      "tags": [
+        "frontline",
+        "aoeControl",
+        "engage",
+        "heal",
+        "antiDive"
+      ],
+      "counters": [
+        "machao",
+        "liubang",
+        "xiahoudun"
+      ],
+      "synergies": [
+        "zhenji",
+        "direnjie",
+        "shenmengxi"
+      ]
+    },
+    {
+      "id": "minyue",
+      "name": "芈月",
+      "lanes": [
+        "对抗路"
+      ],
+      "role": "法师",
+      "tier": 0,
+      "winRate": 52.7,
+      "banRate": 18.0,
+      "difficulty": 2,
+      "tags": [
+        "trueDamage",
+        "heal",
+        "splitPush",
+        "antiHeal",
+        "poke"
+      ],
+      "counters": [
+        "baiqi",
+        "lianpo",
+        "xiangyu",
+        "chengyaojin"
+      ],
+      "synergies": [
+        "daqiao",
+        "dayu"
+      ]
+    },
+    {
+      "id": "laofuzi",
+      "name": "老夫子",
+      "lanes": [
+        "对抗路"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.8,
+      "banRate": 12.0,
+      "difficulty": 3,
+      "tags": [
+        "hardControl",
+        "trueDamage",
+        "splitPush",
+        "antiDive"
+      ],
+      "counters": [
+        "gongsunli",
+        "aoyin",
+        "sunshangxiang"
+      ],
+      "synergies": [
+        "zhangfei",
+        "xishi",
+        "yunying"
+      ]
+    },
+    {
+      "id": "kuangtie",
+      "name": "狂铁",
+      "lanes": [
+        "对抗路"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.6,
+      "banRate": 6.0,
+      "difficulty": 1,
+      "tags": [
+        "frontline",
+        "heal",
+        "hardControl",
+        "physicalDamage"
+      ],
+      "counters": [
+        "sunwukong",
+        "luban",
+        "chicha"
+      ],
+      "synergies": [
+        "zhangfei",
+        "zhenji",
+        "direnjie"
+      ]
+    },
+    {
+      "id": "mengtian",
+      "name": "蒙恬",
+      "lanes": [
+        "对抗路"
+      ],
+      "role": "坦克",
+      "tier": 1,
+      "winRate": 51.5,
+      "banRate": 8.0,
+      "difficulty": 2,
+      "tags": [
+        "frontline",
+        "shield",
+        "hardControl",
+        "antiDive",
+        "physicalDamage"
+      ],
+      "counters": [
+        "machao",
+        "guanyu",
+        "liubang"
+      ],
+      "synergies": [
+        "zhenji",
+        "direnjie",
+        "houyi"
+      ]
+    },
+    {
+      "id": "xialuote",
+      "name": "夏洛特",
+      "lanes": [
+        "对抗路"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.4,
+      "banRate": 10.0,
+      "difficulty": 4,
+      "tags": [
+        "mobility",
+        "heal",
+        "antiHeal",
+        "physicalDamage",
+        "execute"
+      ],
+      "counters": [
+        "baiqi",
+        "chengyaojin",
+        "minyue"
+      ],
+      "synergies": [
+        "daqiao",
+        "dunshan"
+      ]
+    },
+    {
+      "id": "sikongzhen",
+      "name": "司空震",
+      "lanes": [
+        "对抗路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.9,
+      "banRate": 14.0,
+      "difficulty": 3,
+      "tags": [
+        "trueDamage",
+        "mobility",
+        "burst",
+        "physicalDamage"
+      ],
+      "counters": [
+        "baiqi",
+        "lianpo",
+        "xiangyu"
+      ],
+      "synergies": [
+        "daqiao",
+        "taiyi",
+        "zhenji"
+      ]
+    },
+    {
+      "id": "caocao",
+      "name": "曹操",
+      "lanes": [
+        "对抗路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.7,
+      "banRate": 11.0,
+      "difficulty": 2,
+      "tags": [
+        "heal",
+        "mobility",
+        "dive",
+        "physicalDamage",
+        "antiDive"
+      ],
+      "counters": [
+        "zhugeliang",
+        "houyi",
+        "luban"
+      ],
+      "synergies": [
+        "daqiao",
+        "mozi",
+        "zhenji"
+      ]
+    },
+    {
+      "id": "nezha",
+      "name": "哪吒",
+      "lanes": [
+        "对抗路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.3,
+      "banRate": 7.5,
+      "difficulty": 2,
+      "tags": [
+        "mobility",
+        "dive",
+        "antiHeal",
+        "frontline",
+        "splitPush"
+      ],
+      "counters": [
+        "minyue",
+        "baiqi",
+        "chengyaojin"
+      ],
+      "synergies": [
+        "daqiao",
+        "shenmengxi",
+        "direnjie"
+      ]
+    },
+    {
+      "id": "chicha",
+      "name": "蚩奼",
+      "lanes": [
+        "对抗路",
+        "发育路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 0,
+      "winRate": 52.5,
+      "banRate": 36.0,
+      "difficulty": 2,
+      "tags": [
+        "burst",
+        "mobility",
+        "physicalDamage",
+        "dive",
+        "execute"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "daji"
+      ],
+      "synergies": [
+        "daqiao",
+        "shaosiyuan",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "yuange",
+      "name": "元歌",
+      "lanes": [
+        "对抗路"
+      ],
+      "role": "刺客",
+      "tier": 0,
+      "winRate": 51.8,
+      "banRate": 25.0,
+      "difficulty": 5,
+      "tags": [
+        "burst",
+        "vision",
+        "hardControl",
+        "dive",
+        "execute"
+      ],
+      "counters": [
+        "baiqi",
+        "huangzhong",
+        "luban"
+      ],
+      "synergies": [
+        "yunying",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "gongben",
+      "name": "宫本武藏",
+      "lanes": [
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 52.0,
+      "banRate": 19.0,
+      "difficulty": 2,
+      "tags": [
+        "hardControl",
+        "antiHeal",
+        "dive",
+        "physicalDamage",
+        "antiDive"
+      ],
+      "counters": [
+        "minyue",
+        "chengyaojin",
+        "xialuote",
+        "yunying"
+      ],
+      "synergies": [
+        "zhenji",
+        "direnjie",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "hanxin",
+      "name": "韩信",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 50.9,
+      "banRate": 10.0,
+      "difficulty": 4,
+      "tags": [
+        "mobility",
+        "splitPush",
+        "dive",
+        "execute",
+        "physicalDamage"
+      ],
+      "counters": [
+        "zhenji",
+        "houyi",
+        "ganjiang"
+      ],
+      "synergies": [
+        "yao",
+        "daqiao",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "zhaoyun",
+      "name": "赵云",
+      "lanes": [
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.1,
+      "banRate": 5.0,
+      "difficulty": 1,
+      "tags": [
+        "mobility",
+        "hardControl",
+        "dive",
+        "physicalDamage",
+        "shield"
+      ],
+      "counters": [
+        "daji",
+        "luban",
+        "houyi"
+      ],
+      "synergies": [
+        "zhenji",
+        "direnjie",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "zhugeliang",
+      "name": "诸葛亮",
+      "lanes": [
+        "打野",
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 51.8,
+      "banRate": 12.0,
+      "difficulty": 3,
+      "tags": [
+        "magicDamage",
+        "burst",
+        "execute",
+        "mobility"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "direnjie"
+      ],
+      "synergies": [
+        "dunshan",
+        "baiqi",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "zhenji",
+      "name": "甄姬",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 52.2,
+      "banRate": 15.0,
+      "difficulty": 1,
+      "tags": [
+        "magicDamage",
+        "aoeControl",
+        "hardControl",
+        "poke"
+      ],
+      "counters": [
+        "lianpo",
+        "baiqi",
+        "chengyaojin"
+      ],
+      "synergies": [
+        "yunying",
+        "baiqi",
+        "sulie",
+        "machao"
+      ]
+    },
+    {
+      "id": "xiaoqiao",
+      "name": "小乔",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 7.0,
+      "difficulty": 1,
+      "tags": [
+        "magicDamage",
+        "burst",
+        "mobility",
+        "poke"
+      ],
+      "counters": [
+        "daji",
+        "anqila",
+        "houyi"
+      ],
+      "synergies": [
+        "yunying",
+        "hanxin",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "zhaojun",
+      "name": "王昭君",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 51.5,
+      "banRate": 8.0,
+      "difficulty": 2,
+      "tags": [
+        "magicDamage",
+        "aoeControl",
+        "hardControl",
+        "vision"
+      ],
+      "counters": [
+        "lanlingwang",
+        "huamulan",
+        "machao"
+      ],
+      "synergies": [
+        "baiqi",
+        "sulie",
+        "yunying"
+      ]
+    },
+    {
+      "id": "daji",
+      "name": "妲己",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 2,
+      "winRate": 50.8,
+      "banRate": 2.0,
+      "difficulty": 1,
+      "tags": [
+        "magicDamage",
+        "burst",
+        "hardControl"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "direnjie"
+      ],
+      "synergies": [
+        "hanxin",
+        "sunwukong",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "anqila",
+      "name": "安琪拉",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 2,
+      "winRate": 50.6,
+      "banRate": 2.5,
+      "difficulty": 1,
+      "tags": [
+        "magicDamage",
+        "burst",
+        "hardControl"
+      ],
+      "counters": [
+        "luban",
+        "houyi",
+        "gongsunli"
+      ],
+      "synergies": [
+        "baiqi",
+        "sulie",
+        "yunying"
+      ]
+    },
+    {
+      "id": "huoyingwu",
+      "name": "不知火舞",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 51.4,
+      "banRate": 13.0,
+      "difficulty": 4,
+      "tags": [
+        "magicDamage",
+        "burst",
+        "mobility",
+        "hardControl",
+        "dive"
+      ],
+      "counters": [
+        "zhenji",
+        "daji",
+        "houyi"
+      ],
+      "synergies": [
+        "peiqinhu",
+        "yunying",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "yangyuhuan",
+      "name": "杨玉环",
+      "lanes": [
+        "中路",
+        "游走"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 51.6,
+      "banRate": 9.0,
+      "difficulty": 3,
+      "tags": [
+        "magicDamage",
+        "heal",
+        "protect",
+        "poke"
+      ],
+      "counters": [
+        "daji",
+        "anqila"
+      ],
+      "synergies": [
+        "yunying",
+        "machao",
+        "aoyin"
+      ]
+    },
+    {
+      "id": "houyi",
+      "name": "后羿",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 2,
+      "winRate": 50.4,
+      "banRate": 1.5,
+      "difficulty": 1,
+      "tags": [
+        "physicalDamage",
+        "hardControl",
+        "poke"
+      ],
+      "counters": [
+        "mingshiyin",
+        "caiwenji"
+      ],
+      "synergies": [
+        "dunshan",
+        "taiyi",
+        "daji"
+      ]
+    },
+    {
+      "id": "luban",
+      "name": "鲁班七号",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 2,
+      "winRate": 50.2,
+      "banRate": 1.0,
+      "difficulty": 1,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "poke"
+      ],
+      "counters": [
+        "mingshiyin",
+        "caiwenji"
+      ],
+      "synergies": [
+        "taiyi",
+        "liushan",
+        "donghuang"
+      ]
+    },
+    {
+      "id": "sunshangxiang",
+      "name": "孙尚香",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 51.0,
+      "banRate": 8.0,
+      "difficulty": 3,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "mobility",
+        "poke"
+      ],
+      "counters": [
+        "houyi",
+        "huangzhong"
+      ],
+      "synergies": [
+        "taiyi",
+        "yao",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "shouyue",
+      "name": "百里守约",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 51.3,
+      "banRate": 21.0,
+      "difficulty": 4,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "vision",
+        "antiStealth",
+        "poke"
+      ],
+      "counters": [
+        "gongsunli",
+        "aoyin",
+        "sunquan"
+      ],
+      "synergies": [
+        "zhangfei",
+        "mozi",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "makeluobo",
+      "name": "马可波罗",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 50.9,
+      "banRate": 10.0,
+      "difficulty": 4,
+      "tags": [
+        "physicalDamage",
+        "trueDamage",
+        "mobility",
+        "burst"
+      ],
+      "counters": [
+        "baiqi",
+        "lianpo",
+        "chengyaojin"
+      ],
+      "synergies": [
+        "yao",
+        "daqiao",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "huamulan",
+      "name": "花木兰",
+      "lanes": [
+        "对抗路"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 6.5,
+      "difficulty": 4,
+      "tags": [
+        "burst",
+        "mobility",
+        "hardControl",
+        "trueDamage",
+        "physicalDamage"
+      ],
+      "counters": [
+        "baiqi",
+        "lianpo",
+        "chengyaojin"
+      ],
+      "synergies": [
+        "daqiao",
+        "zhangfei",
+        "zhenji"
+      ]
+    },
+    {
+      "id": "ying",
+      "name": "影",
+      "lanes": [
+        "对抗路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 9.0,
+      "difficulty": 3,
+      "tags": [
+        "mobility",
+        "dive",
+        "trueDamage",
+        "physicalDamage"
+      ],
+      "counters": [
+        "baiqi",
+        "minyue"
+      ],
+      "synergies": [
+        "daqiao",
+        "shaosiyuan"
+      ]
+    },
+    {
+      "id": "lanlingwang",
+      "name": "兰陵王",
+      "lanes": [
+        "打野",
+        "游走"
+      ],
+      "role": "刺客",
+      "tier": 2,
+      "winRate": 50.7,
+      "banRate": 4.0,
+      "difficulty": 2,
+      "tags": [
+        "dive",
+        "burst",
+        "vision",
+        "hardControl"
+      ],
+      "counters": [
+        "direnjie",
+        "houyi",
+        "luban"
+      ],
+      "synergies": [
+        "zhenji",
+        "dunshan"
+      ]
+    },
+    {
+      "id": "zhuangzhou",
+      "name": "庄周",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.7,
+      "banRate": 8.0,
+      "difficulty": 1,
+      "tags": [
+        "protect",
+        "antiDive",
+        "shield",
+        "heal"
+      ],
+      "counters": [
+        "zhenji",
+        "zhaojun",
+        "ganjiang"
+      ],
+      "synergies": [
+        "gongsunli",
+        "aoyin",
+        "sunshangxiang"
+      ]
+    },
+    {
+      "id": "zhangliang",
+      "name": "张良",
+      "lanes": [
+        "游走",
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 51.1,
+      "banRate": 12.0,
+      "difficulty": 2,
+      "tags": [
+        "hardControl",
+        "magicDamage",
+        "vision",
+        "protect"
+      ],
+      "counters": [
+        "jing",
+        "hanxin",
+        "sunwukong"
+      ],
+      "synergies": [
+        "yunying",
+        "machao",
+        "aoyin"
+      ]
+    },
+    {
+      "id": "donghuang",
+      "name": "东皇太一",
+      "lanes": [
+        "游走"
+      ],
+      "role": "坦克",
+      "tier": 1,
+      "winRate": 51.3,
+      "banRate": 15.0,
+      "difficulty": 2,
+      "tags": [
+        "frontline",
+        "hardControl",
+        "antiDive",
+        "protect"
+      ],
+      "counters": [
+        "jing",
+        "lanlingwang",
+        "luban",
+        "huamulan"
+      ],
+      "synergies": [
+        "luban",
+        "houyi",
+        "direnjie"
+      ]
+    },
+    {
+      "id": "yao",
+      "name": "瑶",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.0,
+      "banRate": 17.0,
+      "difficulty": 1,
+      "tags": [
+        "protect",
+        "shield",
+        "vision",
+        "mobility"
+      ],
+      "counters": [
+        "ake",
+        "lanlingwang"
+      ],
+      "synergies": [
+        "jing",
+        "machao",
+        "gongsunli",
+        "sunshangxiang"
+      ]
+    },
+    {
+      "id": "liushan",
+      "name": "刘禅",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.4,
+      "banRate": 6.0,
+      "difficulty": 1,
+      "tags": [
+        "shield",
+        "hardControl",
+        "protect",
+        "engage"
+      ],
+      "counters": [
+        "daji",
+        "houyi"
+      ],
+      "synergies": [
+        "luban",
+        "direnjie",
+        "aoyin"
+      ]
+    },
+    {
+      "id": "lubandashi",
+      "name": "鲁班大师",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 11.0,
+      "difficulty": 4,
+      "tags": [
+        "frontline",
+        "engage",
+        "hardControl",
+        "shield",
+        "protect"
+      ],
+      "counters": [
+        "houyi",
+        "luban"
+      ],
+      "synergies": [
+        "zhugeliang",
+        "sunshangxiang",
+        "zhenji"
+      ]
+    },
+    {
+      "id": "sunwukong",
+      "name": "孙悟空",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 8.0,
+      "difficulty": 2,
+      "tags": [
+        "mobility",
+        "burst",
+        "dive",
+        "execute",
+        "physicalDamage"
+      ],
+      "counters": [
+        "zhenji",
+        "houyi",
+        "daji"
+      ],
+      "synergies": [
+        "taiyi",
+        "yao",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "lianpo",
+      "name": "廉颇",
+      "lanes": [
+        "对抗路",
+        "游走"
+      ],
+      "role": "坦克",
+      "tier": 1,
+      "winRate": 51.0,
+      "banRate": 4.0,
+      "difficulty": 1,
+      "tags": [
+        "frontline",
+        "aoeControl",
+        "engage",
+        "shield",
+        "antiDive"
+      ],
+      "counters": [
+        "gongsunli",
+        "machao",
+        "guanyu"
+      ],
+      "synergies": [
+        "zhenji",
+        "shenmengxi",
+        "direnjie"
+      ]
+    },
+    {
+      "id": "xiangyu",
+      "name": "项羽",
+      "lanes": [
+        "对抗路"
+      ],
+      "role": "坦克",
+      "tier": 2,
+      "winRate": 50.5,
+      "banRate": 2.0,
+      "difficulty": 1,
+      "tags": [
+        "frontline",
+        "hardControl",
+        "engage",
+        "shield"
+      ],
+      "counters": [
+        "machao",
+        "guanyu",
+        "sunwukong"
+      ],
+      "synergies": [
+        "houyi",
+        "luban",
+        "direnjie"
+      ]
+    },
+    {
+      "id": "huangzhong",
+      "name": "黄忠",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 2,
+      "winRate": 50.1,
+      "banRate": 1.5,
+      "difficulty": 1,
+      "tags": [
+        "physicalDamage",
+        "poke",
+        "aoeControl"
+      ],
+      "counters": [
+        "houyi",
+        "luban"
+      ],
+      "synergies": [
+        "dunshan",
+        "zhangfei",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "lvbu",
+      "name": "吕布",
+      "lanes": [
+        "对抗路"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.4,
+      "banRate": 8.0,
+      "difficulty": 2,
+      "tags": [
+        "frontline",
+        "trueDamage",
+        "aoeControl",
+        "heal"
+      ],
+      "counters": [
+        "baiqi",
+        "lianpo",
+        "chengyaojin"
+      ],
+      "synergies": [
+        "zhenji",
+        "zhangfei",
+        "direnjie"
+      ]
+    },
+    {
+      "id": "dianwei",
+      "name": "典韦",
+      "lanes": [
+        "对抗路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 2,
+      "winRate": 50.6,
+      "banRate": 2.0,
+      "difficulty": 1,
+      "tags": [
+        "trueDamage",
+        "heal",
+        "physicalDamage",
+        "antiDive"
+      ],
+      "counters": [
+        "xishi",
+        "zhugeliang"
+      ],
+      "synergies": [
+        "chengyaojin",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "chengyaojin",
+      "name": "程咬金",
+      "lanes": [
+        "对抗路"
+      ],
+      "role": "坦克",
+      "tier": 1,
+      "winRate": 51.3,
+      "banRate": 5.0,
+      "difficulty": 1,
+      "tags": [
+        "frontline",
+        "heal",
+        "splitPush",
+        "antiDive"
+      ],
+      "counters": [
+        "zhugeliang",
+        "daji",
+        "anqila"
+      ],
+      "synergies": [
+        "daqiao",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "liubang",
+      "name": "刘邦",
+      "lanes": [
+        "对抗路",
+        "游走"
+      ],
+      "role": "坦克",
+      "tier": 1,
+      "winRate": 51.0,
+      "banRate": 4.0,
+      "difficulty": 2,
+      "tags": [
+        "frontline",
+        "protect",
+        "shield",
+        "mobility"
+      ],
+      "counters": [
+        "guanyu",
+        "machao"
+      ],
+      "synergies": [
+        "gongsunli",
+        "houyi",
+        "sunshangxiang"
+      ]
+    },
+    {
+      "id": "xiahoudun",
+      "name": "夏侯惇",
+      "lanes": [
+        "对抗路",
+        "游走"
+      ],
+      "role": "坦克",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 5.0,
+      "difficulty": 1,
+      "tags": [
+        "frontline",
+        "hardControl",
+        "shield",
+        "trueDamage"
+      ],
+      "counters": [
+        "sunwukong",
+        "lanlingwang"
+      ],
+      "synergies": [
+        "houyi",
+        "direnjie",
+        "zhenji"
+      ]
+    },
+    {
+      "id": "zhouyu",
+      "name": "周瑜",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 2,
+      "winRate": 50.7,
+      "banRate": 3.0,
+      "difficulty": 2,
+      "tags": [
+        "magicDamage",
+        "poke",
+        "aoeControl"
+      ],
+      "counters": [
+        "zhenji",
+        "daji"
+      ],
+      "synergies": [
+        "baiqi",
+        "sulie",
+        "lianpo"
+      ]
+    },
+    {
+      "id": "ganjiang",
+      "name": "干将莫邪",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 2,
+      "winRate": 50.8,
+      "banRate": 4.0,
+      "difficulty": 3,
+      "tags": [
+        "magicDamage",
+        "poke",
+        "burst"
+      ],
+      "counters": [
+        "houyi",
+        "luban"
+      ],
+      "synergies": [
+        "zhuangzhou",
+        "dunshan",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "aguduo",
+      "name": "阿古朵",
+      "lanes": [
+        "打野"
+      ],
+      "role": "坦克",
+      "tier": 1,
+      "winRate": 51.0,
+      "banRate": 5.0,
+      "difficulty": 2,
+      "tags": [
+        "frontline",
+        "heal",
+        "engage",
+        "vision"
+      ],
+      "counters": [
+        "hanxin",
+        "zhaoyun"
+      ],
+      "synergies": [
+        "gongsunli",
+        "aoyin",
+        "shenmengxi"
+      ]
+    },
+    {
+      "id": "sunbin",
+      "name": "孙膑",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.5,
+      "banRate": 10.0,
+      "difficulty": 2,
+      "tags": [
+        "protect",
+        "heal",
+        "mobility",
+        "vision"
+      ],
+      "counters": [
+        "baiqi",
+        "chengyaojin"
+      ],
+      "synergies": [
+        "machao",
+        "jing",
+        "yunying"
+      ]
+    },
+    {
+      "id": "gaojianli",
+      "name": "高渐离",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 2,
+      "winRate": 50.5,
+      "banRate": 2.0,
+      "difficulty": 1,
+      "tags": [
+        "magicDamage",
+        "aoeControl",
+        "burst",
+        "antiDive"
+      ],
+      "counters": [
+        "houyi",
+        "luban"
+      ],
+      "synergies": [
+        "baiqi",
+        "lianpo",
+        "sulie"
+      ]
+    },
+    {
+      "id": "yunzhongjun",
+      "name": "云中君",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 51.1,
+      "banRate": 6.0,
+      "difficulty": 3,
+      "tags": [
+        "mobility",
+        "dive",
+        "trueDamage",
+        "vision"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "zhenji"
+      ],
+      "synergies": [
+        "shaosiyuan",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "shangguanwaner",
+      "name": "上官婉儿",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 51.4,
+      "banRate": 12.1,
+      "difficulty": 4,
+      "tags": [
+        "magicDamage",
+        "burst",
+        "mobility",
+        "execute"
+      ],
+      "counters": [
+        "zhenji",
+        "xiaoqiao",
+        "houyi"
+      ],
+      "synergies": [
+        "zhangliang",
+        "donghuang",
+        "yao"
+      ]
+    },
+    {
+      "id": "yase",
+      "name": "亚瑟",
+      "lanes": [
+        "对抗路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.8,
+      "banRate": 9.3,
+      "difficulty": 1,
+      "tags": [
+        "frontline",
+        "hardControl",
+        "mobility",
+        "physicalDamage",
+        "shield"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "makeluobo"
+      ],
+      "synergies": [
+        "zhenji",
+        "sunbin",
+        "yao"
+      ]
+    },
+    {
+      "id": "yalian",
+      "name": "亚连",
+      "lanes": [
+        "对抗路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 52.1,
+      "banRate": 18.6,
+      "difficulty": 3,
+      "tags": [
+        "trueDamage",
+        "frontline",
+        "hardControl",
+        "mobility",
+        "dive"
+      ],
+      "counters": [
+        "baiqi",
+        "lianpo",
+        "xiangyu"
+      ],
+      "synergies": [
+        "sunbin",
+        "daqiao",
+        "yao"
+      ]
+    },
+    {
+      "id": "jialuo",
+      "name": "伽罗",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 15.4,
+      "difficulty": 2,
+      "tags": [
+        "physicalDamage",
+        "poke",
+        "execute",
+        "hardControl"
+      ],
+      "counters": [
+        "lianpo",
+        "xiangyu",
+        "baiqi"
+      ],
+      "synergies": [
+        "zhangfei",
+        "daqiao",
+        "zhuangzhou"
+      ]
+    },
+    {
+      "id": "yuanliuzhizhi_cike",
+      "name": "元流之子(刺客)",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 51.0,
+      "banRate": 7.2,
+      "difficulty": 3,
+      "tags": [
+        "burst",
+        "mobility",
+        "dive",
+        "physicalDamage",
+        "execute"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "zhenji"
+      ],
+      "synergies": [
+        "yao",
+        "zhangliang",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "yuanliuzhizhi_tanke",
+      "name": "元流之子(坦克)",
+      "lanes": [
+        "对抗路",
+        "游走"
+      ],
+      "role": "坦克",
+      "tier": 1,
+      "winRate": 50.8,
+      "banRate": 5.4,
+      "difficulty": 2,
+      "tags": [
+        "frontline",
+        "hardControl",
+        "engage",
+        "shield"
+      ],
+      "counters": [
+        "luban",
+        "zhenji",
+        "xiaoqiao"
+      ],
+      "synergies": [
+        "jialuo",
+        "houyi",
+        "sunshangxiang"
+      ]
+    },
+    {
+      "id": "yuanliuzhizhi_sheshou",
+      "name": "元流之子(射手)",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 50.6,
+      "banRate": 4.8,
+      "difficulty": 2,
+      "tags": [
+        "physicalDamage",
+        "poke",
+        "mobility"
+      ],
+      "counters": [
+        "lianpo",
+        "baiqi",
+        "xiangyu"
+      ],
+      "synergies": [
+        "zhangfei",
+        "yao",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "yuanliuzhizhi_fashi",
+      "name": "元流之子(法师)",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 50.7,
+      "banRate": 5.1,
+      "difficulty": 2,
+      "tags": [
+        "magicDamage",
+        "aoeControl",
+        "poke"
+      ],
+      "counters": [
+        "zhouyu",
+        "zhenji",
+        "xiaoqiao"
+      ],
+      "synergies": [
+        "niumo",
+        "zhangfei",
+        "yao"
+      ]
+    },
+    {
+      "id": "yuanliuzhizhi_fuzhu",
+      "name": "元流之子(辅助)",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.1,
+      "banRate": 6.9,
+      "difficulty": 2,
+      "tags": [
+        "protect",
+        "heal",
+        "vision",
+        "hardControl"
+      ],
+      "counters": [
+        "lanlingwang",
+        "xinmoliu",
+        "ake"
+      ],
+      "synergies": [
+        "houyi",
+        "sunshangxiang",
+        "jialuo"
+      ]
+    },
+    {
+      "id": "daofengbaobei",
+      "name": "刀锋宝贝",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 51.3,
+      "banRate": 10.2,
+      "difficulty": 4,
+      "tags": [
+        "burst",
+        "mobility",
+        "dive",
+        "physicalDamage",
+        "execute"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "zhenji"
+      ],
+      "synergies": [
+        "yao",
+        "zhangliang",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "wangwei",
+      "name": "王维",
+      "lanes": [
+        "游走",
+        "中路"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.5,
+      "banRate": 8.7,
+      "difficulty": 3,
+      "tags": [
+        "protect",
+        "shield",
+        "aoeControl",
+        "vision",
+        "heal"
+      ],
+      "counters": [
+        "lanlingwang",
+        "jing",
+        "hanxin"
+      ],
+      "synergies": [
+        "houyi",
+        "jialuo",
+        "sunshangxiang"
+      ]
+    },
+    {
+      "id": "luyana",
+      "name": "卢雅那",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 51.0,
+      "banRate": 6.3,
+      "difficulty": 3,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "mobility",
+        "execute"
+      ],
+      "counters": [
+        "lianpo",
+        "xiangyu",
+        "baiqi"
+      ],
+      "synergies": [
+        "zhangfei",
+        "daqiao",
+        "zhuangzhou"
+      ]
+    },
+    {
+      "id": "xinmoliu",
+      "name": "心魔六耳",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 51.9,
+      "banRate": 14.8,
+      "difficulty": 4,
+      "tags": [
+        "burst",
+        "mobility",
+        "dive",
+        "physicalDamage"
+      ],
+      "counters": [
+        "houyi",
+        "zhenji",
+        "luban"
+      ],
+      "synergies": [
+        "yao",
+        "daqiao",
+        "sunbin"
+      ]
+    },
+    {
+      "id": "liubei",
+      "name": "刘备",
+      "lanes": [
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 7.6,
+      "difficulty": 2,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "frontline",
+        "hardControl"
+      ],
+      "counters": [
+        "lianpo",
+        "xiangyu",
+        "baiqi"
+      ],
+      "synergies": [
+        "yao",
+        "daqiao",
+        "sunbin"
+      ]
+    },
+    {
+      "id": "simayi",
+      "name": "司马懿",
+      "lanes": [
+        "打野",
+        "中路"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 51.0,
+      "banRate": 6.2,
+      "difficulty": 4,
+      "tags": [
+        "magicDamage",
+        "burst",
+        "mobility",
+        "dive",
+        "execute"
+      ],
+      "counters": [
+        "houyi",
+        "zhenji",
+        "xiaoqiao"
+      ],
+      "synergies": [
+        "yao",
+        "zhangliang",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "dasingming",
+      "name": "大司命",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 52.3,
+      "banRate": 21.5,
+      "difficulty": 3,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "mobility",
+        "dive",
+        "execute"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "jing"
+      ],
+      "synergies": [
+        "yao",
+        "sunbin",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "jiangziya",
+      "name": "姜子牙",
+      "lanes": [
+        "中路",
+        "游走"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 51.1,
+      "banRate": 8.4,
+      "difficulty": 2,
+      "tags": [
+        "magicDamage",
+        "poke",
+        "aoeControl",
+        "hardControl"
+      ],
+      "counters": [
+        "zhouyu",
+        "zhenji",
+        "gaojianli"
+      ],
+      "synergies": [
+        "lvbu",
+        "lianpo",
+        "baiqi"
+      ]
+    },
+    {
+      "id": "jixiaoman",
+      "name": "姬小满",
+      "lanes": [
+        "对抗路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 52.0,
+      "banRate": 17.2,
+      "difficulty": 4,
+      "tags": [
+        "mobility",
+        "hardControl",
+        "burst",
+        "physicalDamage",
+        "dive"
+      ],
+      "counters": [
+        "baiqi",
+        "lianpo",
+        "xiangyu"
+      ],
+      "synergies": [
+        "yao",
+        "sunbin",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "nakelulu",
+      "name": "娜可露露",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 51.3,
+      "banRate": 9.1,
+      "difficulty": 2,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "execute",
+        "mobility",
+        "dive"
+      ],
+      "counters": [
+        "houyi",
+        "zhenji",
+        "luban"
+      ],
+      "synergies": [
+        "yao",
+        "zhangliang",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "yingzheng",
+      "name": "嬴政",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 50.9,
+      "banRate": 5.8,
+      "difficulty": 1,
+      "tags": [
+        "magicDamage",
+        "poke",
+        "aoeControl"
+      ],
+      "counters": [
+        "zhouyu",
+        "zhenji",
+        "xiaoqiao"
+      ],
+      "synergies": [
+        "niumo",
+        "zhangfei",
+        "yao"
+      ]
+    },
+    {
+      "id": "sunce",
+      "name": "孙策",
+      "lanes": [
+        "对抗路",
+        "游走"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.4,
+      "banRate": 10.6,
+      "difficulty": 3,
+      "tags": [
+        "frontline",
+        "hardControl",
+        "engage",
+        "mobility",
+        "shield"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "jialuo"
+      ],
+      "synergies": [
+        "sunshangxiang",
+        "daqiao",
+        "yao"
+      ]
+    },
+    {
+      "id": "yixing",
+      "name": "弈星",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 51.6,
+      "banRate": 11.3,
+      "difficulty": 4,
+      "tags": [
+        "magicDamage",
+        "aoeControl",
+        "hardControl",
+        "protect"
+      ],
+      "counters": [
+        "zhenji",
+        "xiaoqiao",
+        "zhaojun"
+      ],
+      "synergies": [
+        "jing",
+        "hanxin",
+        "yunying"
+      ]
+    },
+    {
+      "id": "geya",
+      "name": "戈娅",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 9.8,
+      "difficulty": 3,
+      "tags": [
+        "physicalDamage",
+        "mobility",
+        "poke",
+        "execute"
+      ],
+      "counters": [
+        "lianpo",
+        "baiqi",
+        "xiangyu"
+      ],
+      "synergies": [
+        "yao",
+        "zhangfei",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "bianque",
+      "name": "扁鹊",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 50.8,
+      "banRate": 4.6,
+      "difficulty": 2,
+      "tags": [
+        "magicDamage",
+        "heal",
+        "poke"
+      ],
+      "counters": [
+        "zhouyu",
+        "zhenji",
+        "gaojianli"
+      ],
+      "synergies": [
+        "lianpo",
+        "baiqi",
+        "xiangyu"
+      ]
+    },
+    {
+      "id": "mingshiyin",
+      "name": "明世隐",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.3,
+      "banRate": 11.7,
+      "difficulty": 2,
+      "tags": [
+        "protect",
+        "heal",
+        "vision",
+        "shield"
+      ],
+      "counters": [
+        "zhouyu",
+        "gaojianli",
+        "milaidi"
+      ],
+      "synergies": [
+        "houyi",
+        "jialuo",
+        "sunshangxiang"
+      ]
+    },
+    {
+      "id": "fei",
+      "name": "暃",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 51.7,
+      "banRate": 13.5,
+      "difficulty": 4,
+      "tags": [
+        "mobility",
+        "dive",
+        "burst",
+        "physicalDamage",
+        "execute"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "zhenji"
+      ],
+      "synergies": [
+        "yao",
+        "daqiao",
+        "sunbin"
+      ]
+    },
+    {
+      "id": "yao2",
+      "name": "曜",
+      "lanes": [
+        "打野",
+        "对抗路"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.5,
+      "banRate": 12.4,
+      "difficulty": 4,
+      "tags": [
+        "mobility",
+        "burst",
+        "physicalDamage",
+        "dive",
+        "frontline"
+      ],
+      "counters": [
+        "houyi",
+        "zhenji",
+        "xiaoqiao"
+      ],
+      "synergies": [
+        "yao",
+        "sunbin",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "duoliya",
+      "name": "朵莉亚",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.8,
+      "banRate": 15.1,
+      "difficulty": 2,
+      "tags": [
+        "heal",
+        "protect",
+        "vision",
+        "shield",
+        "hardControl"
+      ],
+      "counters": [
+        "lanlingwang",
+        "jing",
+        "yunying"
+      ],
+      "synergies": [
+        "houyi",
+        "jialuo",
+        "sunshangxiang"
+      ]
+    },
+    {
+      "id": "lixin",
+      "name": "李信",
+      "lanes": [
+        "对抗路"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.0,
+      "banRate": 7.1,
+      "difficulty": 3,
+      "tags": [
+        "physicalDamage",
+        "aoeControl",
+        "frontline",
+        "splitPush",
+        "mobility"
+      ],
+      "counters": [
+        "baiqi",
+        "lianpo",
+        "xiangyu"
+      ],
+      "synergies": [
+        "sunbin",
+        "daqiao",
+        "yao"
+      ]
+    },
+    {
+      "id": "liyuanfang",
+      "name": "李元芳",
+      "lanes": [
+        "发育路",
+        "打野"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 51.1,
+      "banRate": 7.9,
+      "difficulty": 3,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "execute",
+        "vision",
+        "mobility"
+      ],
+      "counters": [
+        "baiqi",
+        "lianpo",
+        "xiangyu"
+      ],
+      "synergies": [
+        "zhangfei",
+        "yao",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "libai",
+      "name": "李白",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 50.9,
+      "banRate": 6.4,
+      "difficulty": 4,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "mobility",
+        "execute"
+      ],
+      "counters": [
+        "houyi",
+        "zhenji",
+        "luban"
+      ],
+      "synergies": [
+        "yao",
+        "daqiao",
+        "sunbin"
+      ]
+    },
+    {
+      "id": "yangjian",
+      "name": "杨戬",
+      "lanes": [
+        "对抗路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 8.2,
+      "difficulty": 3,
+      "tags": [
+        "trueDamage",
+        "hardControl",
+        "mobility",
+        "frontline",
+        "execute"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "baiqi"
+      ],
+      "synergies": [
+        "yao",
+        "sunbin",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "mengqi",
+      "name": "梦奇",
+      "lanes": [
+        "对抗路",
+        "中路"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 50.8,
+      "banRate": 5.0,
+      "difficulty": 2,
+      "tags": [
+        "frontline",
+        "shield",
+        "magicDamage",
+        "aoeControl",
+        "mobility"
+      ],
+      "counters": [
+        "jing",
+        "hanxin",
+        "sunwukong"
+      ],
+      "synergies": [
+        "sunbin",
+        "daqiao",
+        "yao"
+      ]
+    },
+    {
+      "id": "juyoujing",
+      "name": "橘右京",
+      "lanes": [
+        "打野",
+        "对抗路"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 51.0,
+      "banRate": 6.7,
+      "difficulty": 3,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "hardControl",
+        "mobility"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "zhenji"
+      ],
+      "synergies": [
+        "yao",
+        "zhangliang",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "wuzetian",
+      "name": "武则天",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 8.9,
+      "difficulty": 2,
+      "tags": [
+        "magicDamage",
+        "aoeControl",
+        "hardControl",
+        "poke"
+      ],
+      "counters": [
+        "zhouyu",
+        "zhenji",
+        "daji"
+      ],
+      "synergies": [
+        "niumo",
+        "zhangfei",
+        "yao"
+      ]
+    },
+    {
+      "id": "hainuo",
+      "name": "海诺",
+      "lanes": [
+        "中路",
+        "发育路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 51.4,
+      "banRate": 11.2,
+      "difficulty": 3,
+      "tags": [
+        "magicDamage",
+        "heal",
+        "execute",
+        "poke"
+      ],
+      "counters": [
+        "zhenji",
+        "xiaoqiao",
+        "houyi"
+      ],
+      "synergies": [
+        "zhangfei",
+        "daqiao",
+        "yao"
+      ]
+    },
+    {
+      "id": "lan",
+      "name": "澜",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 51.6,
+      "banRate": 14.3,
+      "difficulty": 4,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "mobility",
+        "dive",
+        "execute"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "zhenji"
+      ],
+      "synergies": [
+        "yao",
+        "zhangliang",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "niumo",
+      "name": "牛魔",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.7,
+      "banRate": 13.9,
+      "difficulty": 2,
+      "tags": [
+        "frontline",
+        "hardControl",
+        "aoeControl",
+        "engage",
+        "vision"
+      ],
+      "counters": [
+        "jing",
+        "hanxin",
+        "lanlingwang"
+      ],
+      "synergies": [
+        "houyi",
+        "sunshangxiang",
+        "jialuo"
+      ]
+    },
+    {
+      "id": "zhubajie",
+      "name": "猪八戒",
+      "lanes": [
+        "对抗路"
+      ],
+      "role": "坦克",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 8.8,
+      "difficulty": 2,
+      "tags": [
+        "frontline",
+        "heal",
+        "hardControl",
+        "aoeControl",
+        "engage"
+      ],
+      "counters": [
+        "jing",
+        "hanxin",
+        "sunwukong"
+      ],
+      "synergies": [
+        "zhenji",
+        "sunbin",
+        "yao"
+      ]
+    },
+    {
+      "id": "bailixuance",
+      "name": "百里玄策",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 51.1,
+      "banRate": 7.4,
+      "difficulty": 4,
+      "tags": [
+        "physicalDamage",
+        "hardControl",
+        "mobility",
+        "execute",
+        "dive"
+      ],
+      "counters": [
+        "houyi",
+        "zhenji",
+        "luban"
+      ],
+      "synergies": [
+        "yao",
+        "zhangliang",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "panggu",
+      "name": "盘古",
+      "lanes": [
+        "对抗路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.3,
+      "banRate": 9.5,
+      "difficulty": 3,
+      "tags": [
+        "trueDamage",
+        "hardControl",
+        "frontline",
+        "antiDive"
+      ],
+      "counters": [
+        "jing",
+        "hanxin",
+        "yunying"
+      ],
+      "synergies": [
+        "sunbin",
+        "daqiao",
+        "yao"
+      ]
+    },
+    {
+      "id": "kongkonger",
+      "name": "空空儿",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.5,
+      "banRate": 10.4,
+      "difficulty": 3,
+      "tags": [
+        "hardControl",
+        "protect",
+        "vision",
+        "mobility"
+      ],
+      "counters": [
+        "lanlingwang",
+        "jing",
+        "yunying"
+      ],
+      "synergies": [
+        "houyi",
+        "jialuo",
+        "sunshangxiang"
+      ]
+    },
+    {
+      "id": "milaidi",
+      "name": "米莱狄",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 50.9,
+      "banRate": 5.6,
+      "difficulty": 2,
+      "tags": [
+        "magicDamage",
+        "poke",
+        "splitPush",
+        "aoeControl"
+      ],
+      "counters": [
+        "zhouyu",
+        "zhenji",
+        "gaojianli"
+      ],
+      "synergies": [
+        "niumo",
+        "zhangfei",
+        "yao"
+      ]
+    },
+    {
+      "id": "ailin",
+      "name": "艾琳",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 51.0,
+      "banRate": 6.1,
+      "difficulty": 3,
+      "tags": [
+        "magicDamage",
+        "mobility",
+        "poke",
+        "execute"
+      ],
+      "counters": [
+        "lianpo",
+        "xiangyu",
+        "baiqi"
+      ],
+      "synergies": [
+        "zhangfei",
+        "daqiao",
+        "zhuangzhou"
+      ]
+    },
+    {
+      "id": "cang",
+      "name": "苍",
+      "lanes": [
+        "发育路",
+        "打野"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 51.6,
+      "banRate": 12.8,
+      "difficulty": 3,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "mobility",
+        "execute"
+      ],
+      "counters": [
+        "lianpo",
+        "baiqi",
+        "xiangyu"
+      ],
+      "synergies": [
+        "yao",
+        "zhangfei",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "laixiao",
+      "name": "莱西奥",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 51.0,
+      "banRate": 6.5,
+      "difficulty": 3,
+      "tags": [
+        "physicalDamage",
+        "poke",
+        "mobility",
+        "burst"
+      ],
+      "counters": [
+        "lianpo",
+        "xiangyu",
+        "baiqi"
+      ],
+      "synergies": [
+        "zhangfei",
+        "daqiao",
+        "yao"
+      ]
+    },
+    {
+      "id": "mengya",
+      "name": "蒙犽",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 8.0,
+      "difficulty": 2,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "poke",
+        "execute"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "jialuo"
+      ],
+      "synergies": [
+        "lianpo",
+        "xiangyu",
+        "zhangfei"
+      ]
+    },
+    {
+      "id": "caiwenji",
+      "name": "蔡文姬",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.4,
+      "banRate": 10.9,
+      "difficulty": 1,
+      "tags": [
+        "heal",
+        "protect",
+        "hardControl",
+        "vision"
+      ],
+      "counters": [
+        "zhouyu",
+        "gaojianli",
+        "milaidi"
+      ],
+      "synergies": [
+        "houyi",
+        "jialuo",
+        "luban"
+      ]
+    },
+    {
+      "id": "yuji",
+      "name": "虞姬",
+      "lanes": [
+        "发育路"
+      ],
+      "role": "射手",
+      "tier": 1,
+      "winRate": 51.1,
+      "banRate": 7.3,
+      "difficulty": 2,
+      "tags": [
+        "physicalDamage",
+        "poke",
+        "antiDive",
+        "execute"
+      ],
+      "counters": [
+        "jing",
+        "hanxin",
+        "liubei"
+      ],
+      "synergies": [
+        "zhangfei",
+        "daqiao",
+        "yao"
+      ]
+    },
+    {
+      "id": "diaochan",
+      "name": "貂蝉",
+      "lanes": [
+        "中路"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 51.3,
+      "banRate": 9.7,
+      "difficulty": 4,
+      "tags": [
+        "magicDamage",
+        "mobility",
+        "trueDamage",
+        "execute"
+      ],
+      "counters": [
+        "lianpo",
+        "xiangyu",
+        "baiqi"
+      ],
+      "synergies": [
+        "zhangfei",
+        "donghuang",
+        "yao"
+      ]
+    },
+    {
+      "id": "zhaohuaizhen",
+      "name": "赵怀真",
+      "lanes": [
+        "对抗路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 52.2,
+      "banRate": 19.4,
+      "difficulty": 4,
+      "tags": [
+        "physicalDamage",
+        "antiDive",
+        "hardControl",
+        "frontline",
+        "shield"
+      ],
+      "counters": [
+        "jing",
+        "hanxin",
+        "liubei"
+      ],
+      "synergies": [
+        "sunbin",
+        "daqiao",
+        "yao"
+      ]
+    },
+    {
+      "id": "damo",
+      "name": "达摩",
+      "lanes": [
+        "对抗路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 50.9,
+      "banRate": 6.0,
+      "difficulty": 3,
+      "tags": [
+        "physicalDamage",
+        "hardControl",
+        "engage",
+        "frontline",
+        "burst"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "jialuo"
+      ],
+      "synergies": [
+        "yao",
+        "daqiao",
+        "sunbin"
+      ]
+    },
+    {
+      "id": "jinchan",
+      "name": "金蝉",
+      "lanes": [
+        "中路",
+        "游走"
+      ],
+      "role": "法师",
+      "tier": 1,
+      "winRate": 51.7,
+      "banRate": 12.6,
+      "difficulty": 3,
+      "tags": [
+        "magicDamage",
+        "hardControl",
+        "protect",
+        "antiDive",
+        "vision"
+      ],
+      "counters": [
+        "lanlingwang",
+        "xinmoliu",
+        "yao2"
+      ],
+      "synergies": [
+        "jing",
+        "yunying",
+        "hanxin"
+      ]
+    },
+    {
+      "id": "zhongwuyan",
+      "name": "钟无艳",
+      "lanes": [
+        "对抗路",
+        "游走"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 50.8,
+      "banRate": 4.9,
+      "difficulty": 2,
+      "tags": [
+        "frontline",
+        "hardControl",
+        "physicalDamage",
+        "engage"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "zhenji"
+      ],
+      "synergies": [
+        "sunbin",
+        "daqiao",
+        "yao"
+      ]
+    },
+    {
+      "id": "zhongkui",
+      "name": "钟馗",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.2,
+      "banRate": 8.3,
+      "difficulty": 3,
+      "tags": [
+        "hardControl",
+        "engage",
+        "vision",
+        "frontline",
+        "aoeControl"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "huangzhong"
+      ],
+      "synergies": [
+        "zhenji",
+        "zhaojun",
+        "gaojianli"
+      ]
+    },
+    {
+      "id": "kai",
+      "name": "铠",
+      "lanes": [
+        "对抗路",
+        "打野"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 51.5,
+      "banRate": 11.8,
+      "difficulty": 2,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "frontline",
+        "execute",
+        "dive"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "zhenji"
+      ],
+      "synergies": [
+        "yao",
+        "sunbin",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "ake",
+      "name": "阿轲",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 51.1,
+      "banRate": 7.8,
+      "difficulty": 3,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "execute",
+        "mobility",
+        "dive"
+      ],
+      "counters": [
+        "houyi",
+        "zhenji",
+        "luban"
+      ],
+      "synergies": [
+        "yao",
+        "zhangliang",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "yadianna",
+      "name": "雅典娜",
+      "lanes": [
+        "打野",
+        "对抗路"
+      ],
+      "role": "战士",
+      "tier": 1,
+      "winRate": 50.8,
+      "banRate": 4.7,
+      "difficulty": 3,
+      "tags": [
+        "physicalDamage",
+        "burst",
+        "mobility",
+        "frontline",
+        "shield"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "zhenji"
+      ],
+      "synergies": [
+        "yao",
+        "sunbin",
+        "daqiao"
+      ]
+    },
+    {
+      "id": "luna",
+      "name": "露娜",
+      "lanes": [
+        "打野"
+      ],
+      "role": "刺客",
+      "tier": 1,
+      "winRate": 51.3,
+      "banRate": 9.2,
+      "difficulty": 5,
+      "tags": [
+        "magicDamage",
+        "mobility",
+        "execute",
+        "dive",
+        "burst"
+      ],
+      "counters": [
+        "houyi",
+        "zhenji",
+        "xiaoqiao"
+      ],
+      "synergies": [
+        "zhangliang",
+        "donghuang",
+        "yao"
+      ]
+    },
+    {
+      "id": "guiguzi",
+      "name": "鬼谷子",
+      "lanes": [
+        "游走"
+      ],
+      "role": "辅助",
+      "tier": 1,
+      "winRate": 51.0,
+      "banRate": 6.6,
+      "difficulty": 4,
+      "tags": [
+        "vision",
+        "aoeControl",
+        "engage",
+        "hardControl",
+        "mobility"
+      ],
+      "counters": [
+        "houyi",
+        "luban",
+        "huangzhong"
+      ],
+      "synergies": [
+        "lvbu",
+        "lianpo",
+        "sunwukong"
+      ]
+    }
+  ]
 }

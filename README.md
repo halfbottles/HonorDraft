@@ -40,7 +40,7 @@
 
 ```
 HonorDraft/
-├── data/heroes.json                      # 英雄种子库（权威数据源，74 位英雄 / 20 个功能标签）
+├── data/heroes.json                      # 英雄库（权威数据源，134 位英雄 / 20 个功能标签 / 397 协同边 + 385 克制边）
 ├── app/
 │   ├── project.yml                       # XcodeGen 工程描述（iOS 15.1）
 │   └── HonorDraft/
