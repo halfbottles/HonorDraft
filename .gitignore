@@ -1,0 +1,10 @@
+.DS_Store
+*.xcuserstate
+xcuserdata/
+DerivedData/
+app/build/
+app/HonorDraft.xcodeproj/
+out/
+*.ipa
+__pycache__/
+*.pyc
