@@ -330,13 +330,14 @@ enum HeroAvatarMatcher {
 
     // MARK: - Canny + 霍夫圆检测（低分辨率加速）
 
-    private static func grayAndBlur(_ img: RGBAImage) -> [Float] {
+    private static func grayAndBlur(_ img: RGBAImage, applyBlur: Bool) -> [Float] {
         let n = img.width * img.height
         var g = [Float](repeating: 0, count: n)
         for i in 0..<n {
             let p = i * 4
             g[i] = 0.114 * Float(img.bytes[p]) + 0.587 * Float(img.bytes[p + 1]) + 0.299 * Float(img.bytes[p + 2])
         }
+        guard applyBlur else { return g }
         // 3x3 均值模糊近似中值滤波
         var out = [Float](repeating: 0, count: n)
         let w = img.width, h = img.height
@@ -414,9 +415,25 @@ enum HeroAvatarMatcher {
         return (edges, ang)
     }
 
+    /// 双尺度（原图 / 3x3 模糊）霍夫候选合并：兼顾不同截图分辨率与边缘对比度。
     private static func detectCandidates(in img: RGBAImage) -> [(x: Double, y: Double, r: Double)] {
+        let raw = detectCandidatesOnce(in: img, applyBlur: false)
+        let blurred = detectCandidatesOnce(in: img, applyBlur: true)
+        var out = [(x: Double, y: Double, r: Double)]()
+        for c in raw + blurred {
+            let lim = max(10.0, 0.9 * c.r)
+            if out.contains(where: { (c.x - $0.x) * (c.x - $0.x) + (c.y - $0.y) * (c.y - $0.y) < lim * lim }) {
+                continue
+            }
+            out.append(c)
+        }
+        return out
+    }
+
+    private static func detectCandidatesOnce(in img: RGBAImage, applyBlur: Bool)
+        -> [(x: Double, y: Double, r: Double)] {
         let w = img.width, h = img.height
-        let gray = grayAndBlur(img)
+        let gray = grayAndBlur(img, applyBlur: applyBlur)
         let can = canny(gray, width: w, height: h, low: 15, high: 30)
         var edgeIdx = [Int]()
         var edgeAng = [Float]()
@@ -426,9 +443,12 @@ enum HeroAvatarMatcher {
         }
         guard !edgeIdx.isEmpty else { return [] }
 
+        // 半径按图像短边自适应（原 PC 侧参数 0.045~0.105），避免固定 9..22 漏掉窄截图的大头像
+        let rMin = max(6, Int(Double(min(w, h)) * 0.045))
+        let rMax = max(rMin + 1, Int(Double(min(w, h)) * 0.105))
         struct Peak { let votes: Int; let x: Double; let y: Double; let r: Double }
         var peaks = [Peak]()
-        for r in 9...22 {
+        for r in rMin...rMax {
             var acc = [UInt16](repeating: 0, count: w * h)
             for k in 0..<edgeIdx.count {
                 let p = edgeIdx[k]
@@ -447,7 +467,7 @@ enum HeroAvatarMatcher {
                 for x in 1..<(w - 1) {
                     let p = y * w + x
                     let v = acc[p]
-                    if v < 7 { continue }
+                    if v < 5 { continue }
                     if v < acc[p - w - 1] || v < acc[p - w] || v < acc[p - w + 1] ||
                        v < acc[p - 1] || v < acc[p + 1] ||
                        v < acc[p + w - 1] || v < acc[p + w] || v < acc[p + w + 1] { continue }
