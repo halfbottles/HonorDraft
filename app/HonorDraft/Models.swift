@@ -74,10 +74,11 @@ struct ScanRegions: Codable, Equatable {
     var ally: NormRect
     var enemy: NormRect
 
+    /// 对齐真实禁用阶段 BP 布局：中央上下两排为双方禁用，左右两列为双方队员/预选
     static let `default` = ScanRegions(
-        banned: NormRect(x: 0.02, y: 0.06, w: 0.96, h: 0.20),
-        ally: NormRect(x: 0.02, y: 0.30, w: 0.46, h: 0.42),
-        enemy: NormRect(x: 0.52, y: 0.30, w: 0.46, h: 0.42)
+        banned: NormRect(x: 0.26, y: 0.25, w: 0.48, h: 0.55),
+        ally: NormRect(x: 0.02, y: 0.05, w: 0.24, h: 0.90),
+        enemy: NormRect(x: 0.74, y: 0.05, w: 0.24, h: 0.90)
     )
 }
 

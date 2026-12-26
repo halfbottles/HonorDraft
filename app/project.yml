@@ -21,6 +21,8 @@ targets:
         excludes:
           - Info.plist
           - HonorDraft.entitlements
+      - path: HonorDraft/Resources/avatars
+        type: folder
     settings:
       base:
         PRODUCT_NAME: HonorDraft

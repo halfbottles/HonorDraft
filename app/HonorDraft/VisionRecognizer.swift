@@ -2,13 +2,28 @@ import Foundation
 import UIKit
 import Vision
 
-/// 纯本地视觉识别：整帧 OCR → 词表约束匹配 → 按归一化区域自动归类到 禁用 / 己方 / 敌方
-/// 只输出识别结果，不产生任何游戏输入
+/// 纯本地视觉识别：优先头像模板匹配（真实 BP 界面无英雄名），OCR 作为兜底。
+/// 按归一化区域自动归类到 禁用 / 己方 / 敌方，只输出识别结果，不产生任何游戏输入
 enum VisionRecognizer {
 
     private static let noiseWords = ["禁用", "己方", "我方", "敌方", "对手", "已选", "选将", "待选", "阵营", "王者", "峡谷", "对局", "时间", "VS", "vs"]
 
     static func recognize(
+        image: UIImage,
+        regions: ScanRegions,
+        catalog: HeroCatalog,
+        completion: @escaping (ScanResult) -> Void
+    ) {
+        HeroAvatarMatcher.recognize(image: image, regions: regions, catalog: catalog) { avatarResult in
+            if !avatarResult.isEmpty {
+                completion(avatarResult)
+                return
+            }
+            recognizeByOCR(image: image, regions: regions, catalog: catalog, completion: completion)
+        }
+    }
+
+    private static func recognizeByOCR(
         image: UIImage,
         regions: ScanRegions,
         catalog: HeroCatalog,

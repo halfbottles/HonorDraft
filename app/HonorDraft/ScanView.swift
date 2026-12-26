@@ -88,10 +88,10 @@ struct ScanView: View {
     private var instructionText: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("操作步骤").font(.subheadline).fontWeight(.semibold)
-            Text("① 把 iPad 对准另一台设备的 BP 界面 → ② 点「开始自动扫描」或「从相册识别一张」 → ③ 若红/蓝/橙框没对齐，点「校准区域」调整 → ④ 识别结果自动回填，点右上角「应用结果」返回。")
+            Text("① 把 iPad 对准另一台设备的「禁用阶段」BP 界面（中央上下两排圆形头像）→ ② 点「开始自动扫描」或「相册截图识别」 → ③ 若红框没对齐禁用区，点「校准区域」调整 → ④ 识别结果自动回填，点右上角「应用结果」返回。")
                 .font(.caption).foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("红框 = 禁用区 · 蓝框 = 己方已选 · 橙框 = 敌方已选。仅本机 OCR 识别，不操作游戏。")
+            Text("红框 = 中央禁用区 · 蓝框 = 左侧己方 · 橙框 = 右侧敌方。采用本机头像图像识别（134 位英雄模板），不操作游戏。")
                 .font(.caption2).foregroundColor(.accentColor)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -209,7 +209,7 @@ struct ScanView: View {
 
     private var calibrationPanel: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("区域校准：拖动 x/y/w/h 滑块，让红/蓝/橙框分别贴合禁用栏、己方列表、敌方列表；设置自动保存到本机。")
+            Text("区域校准：拖动 x/y/w/h 滑块，让红框覆盖中央上下两排禁用头像，蓝/橙框分别贴合左右两侧队员区；设置自动保存到本机。")
                 .font(.caption).foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             regionSliders("禁用区", color: .red, binding: $regions.banned)
@@ -263,7 +263,7 @@ struct ScanView: View {
             DispatchQueue.main.async {
                 lastResult = result
                 status = result.isEmpty
-                    ? "未识别到英雄名，可调整区域校准或改用手点录入"
+                    ? "未识别到英雄头像：请对准禁用阶段圆形头像，或调整区域校准 / 改用手点录入"
                     : "已识别：禁用 \(result.banned.count) · 己方 \(result.ally.count) · 敌方 \(result.enemy.count)"
                 if !result.isEmpty { onApply(result) }
             }
