@@ -43,27 +43,19 @@ enum HeroAvatarMatcher {
             let x0 = cx - half
             let y0 = cy - half
             var out = [UInt8](repeating: 0, count: size * size * 4)
-            // 双线性采样，贴近 PC 侧 cv2.resize 的插值效果
             for py in 0..<size {
-                let fy = y0 + (Double(py) + 0.5) / Double(size) * side - 0.5
-                let y1 = max(0, min(height - 1, Int(floor(fy))))
-                let y2 = max(0, min(height - 1, y1 + 1))
-                let wy = Float(max(0, min(1, fy - Double(y1))))
+                let sy = y0 + (Double(py) + 0.5) / Double(size) * side
+                let iy = Int(sy.rounded())
+                if iy < 0 || iy >= height { continue }
                 for px in 0..<size {
-                    let fx = x0 + (Double(px) + 0.5) / Double(size) * side - 0.5
-                    let x1 = max(0, min(width - 1, Int(floor(fx))))
-                    let x2 = max(0, min(width - 1, x1 + 1))
-                    let wx = Float(max(0, min(1, fx - Double(x1))))
-                    let i11 = (y1 * width + x1) * 4
-                    let i12 = (y1 * width + x2) * 4
-                    let i21 = (y2 * width + x1) * 4
-                    let i22 = (y2 * width + x2) * 4
+                    let sx = x0 + (Double(px) + 0.5) / Double(size) * side
+                    let ix = Int(sx.rounded())
+                    if ix < 0 || ix >= width { continue }
+                    let si = (iy * width + ix) * 4
                     let di = (py * size + px) * 4
-                    for c in 0..<3 {
-                        let top = Float(bytes[i11 + c]) * (1 - wx) + Float(bytes[i12 + c]) * wx
-                        let bot = Float(bytes[i21 + c]) * (1 - wx) + Float(bytes[i22 + c]) * wx
-                        out[di + c] = UInt8(min(255, max(0, (top * (1 - wy) + bot * wy).rounded())))
-                    }
+                    out[di] = bytes[si]
+                    out[di + 1] = bytes[si + 1]
+                    out[di + 2] = bytes[si + 2]
                     out[di + 3] = 255
                 }
             }
@@ -444,7 +436,7 @@ enum HeroAvatarMatcher {
         -> [(x: Double, y: Double, r: Double)] {
         let w = img.width, h = img.height
         let gray = grayAndBlur(img, applyBlur: applyBlur)
-        let can = canny(gray, width: w, height: h, low: 25, high: 50)
+        let can = canny(gray, width: w, height: h, low: 15, high: 30)
         var edgeIdx = [Int]()
         var edgeAng = [Float]()
         for p in 0..<(w * h) where can.edges[p] > 0 {
