@@ -6,6 +6,7 @@ struct ContentView: View {
     @State private var search = ""
     @State private var laneFilter = "全部"
     @State private var showScanner = false
+    @State private var showLocalImages = false
     @State private var showGuide: Bool = !UserDefaults.standard.bool(forKey: "honordraft.guideSeen")
     @State private var heroAction: Hero?
     @State private var lastScan = ScanResult()
@@ -67,6 +68,9 @@ struct ContentView: View {
         .navigationViewStyle(StackNavigationViewStyle())
         .sheet(isPresented: $showScanner) {
             ScanView { result in applyScan(result) }
+        }
+        .sheet(isPresented: $showLocalImages) {
+            LocalImageView()
         }
         .sheet(item: $heroAction) { hero in
             heroActionSheet(hero)
@@ -345,6 +349,11 @@ struct ContentView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(BorderedProminentButtonStyle())
+
+                Button(action: { showLocalImages = true }) {
+                    Label("本地图片识别", systemImage: "photo.on.rectangle.angled")
+                }
+                .buttonStyle(BorderedButtonStyle())
 
                 Button(action: { showGuide = true }) {
                     Label("操作指引", systemImage: "questionmark.circle")
